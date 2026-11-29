@@ -1,0 +1,55 @@
+/* One molded finish across the game; paint and elevation, not geometry or hit areas. */
+:root {
+ --realm-plum-shell:
+   radial-gradient(ellipse at 14% 0%,#f1c2f050,transparent 46%),
+   radial-gradient(ellipse at 90% 43%,#c580d52c,transparent 56%),
+   linear-gradient(150deg,#755885,#563e67 36%,#422f50 68%,#35283d);
+ --realm-plum-edge:#d8afdc;
+ --realm-plum-depth:inset 0 2px 0 #fff0ff82,inset 2px 0 6px #f4cafa37,
+   inset 0 -4px 11px #1b10236f,0 6px 0 #2b2036,0 12px 29px #24182d60;
+ --realm-clay-button:inset 0 1.5px 0 #fff6e9a6,inset 0 5px 8px #ffe3ff25,
+   inset 0 -3px 7px #2112285e,0 2px 0 #362541,0 4px 7px #27173344;
+ --realm-clay-pressed:inset 0 2px 6px #24163176,inset 0 -1px 0 #ffeff364,0 1px 2px #27173344;
+ --realm-clay-gold:radial-gradient(ellipse at 27% 0%,#fff9dc 0%,#fff5da00 60%),
+   linear-gradient(176deg,#ffe9ae,#ffc68c 47%,#efa369 100%);
+}
+body :is(button,[role="button"],.camper-actions a):not(.camper-choice){
+ box-shadow:var(--realm-clay-button)!important;
+}
+body :is(button,[role="button"],.camper-actions a):not(.camper-choice):is(:active,[aria-pressed="true"],[role="switch"][aria-checked="true"]):not(:disabled,[aria-disabled="true"]){
+ box-shadow:var(--realm-clay-pressed)!important;
+}
+body :is(button,[role="button"],.camper-actions a):not(.camper-choice):is(:disabled,[aria-disabled="true"]){
+ box-shadow:inset 0 1px 0 #fff3ed40,inset 0 -1px 3px #2112284a!important;
+}
+body :is(button,[role="button"],.camper-actions a):focus-visible{
+ outline:3px solid #fff0b0;outline-offset:2px;
+}
+body :is(#realm-welcome-play,.camper-play-cta,#camp-tools #open-build-guide,.camper-names button[aria-pressed="true"]){
+ background:var(--realm-clay-gold);
+}
+body :is(#realm-settings,#realm-welcome,#west-shop,#build-place,#town-talk,#west-pack,
+ .camper-lab,.crc-shop-menu,.crc-pack-menu,#crc-pack,#overview),
+ body header nav#camp-tools.open,body header nav#camp-tools[data-open="true"]{
+ background:var(--realm-plum-shell);border-color:var(--realm-plum-edge);box-shadow:var(--realm-plum-depth);
+}
+@media (max-width:900px), (any-pointer:coarse){
+ body header nav#camp-tools{background:var(--realm-plum-shell);border-color:var(--realm-plum-edge);box-shadow:var(--realm-plum-depth);}
+}
+body .camper-lab.camper-select{
+ background:var(--realm-plum-shell);border-color:var(--realm-plum-edge);box-shadow:var(--realm-plum-depth);
+}
+body .camper-card-label{
+ background:linear-gradient(172deg,#785989f2,#54385ff7 60%,#382943fa);
+ box-shadow:inset 0 1px 0 #eed0ea70,inset 0 -2px 3px #190f258a;
+ color:#fff4e0;
+}
+body .camper-choice{
+ box-shadow:inset 0 1px 0 #fff2f866,inset 0 -2px 3px #301a4d61;
+}
+body .camper-choice[aria-pressed="true"] .camper-card-label{
+ background:linear-gradient(174deg,#8e6495,#614274 67%,#493653);
+}
+@media (forced-colors:active){
+ body :is(button,[role="button"],.camper-actions a):focus-visible{outline-color:Highlight}
+}

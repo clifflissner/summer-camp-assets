@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>London • Character study</title>
+<style>a{color:#ffe0aa}body{font:16px system-ui;color:#fcdfae;background:#271d2b;margin:0;display:grid;place-items:center;min-height:100vh}main{text-align:center;width:min(850px,98vw)}h1{font-size:clamp(24px,5vw,44px);margin:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{box-sizing:border-box;margin:3px;min-width:0;background:linear-gradient(#51405c,#85625d 60%,#514544);border:solid 1px #ce9e75;border-radius:22px;overflow:hidden}canvas{width:100%;height:auto;display:block}p{margin:8px 4px 13px}.note{color:#d1bbaa}</style>
+<main><h1>London • Character study</h1><div class="grid"><div class="card"><canvas width="410" height="430"></canvas><p>Camper picker</p></div><div class="card"><canvas width="410" height="430"></canvas><p>In camp</p></div></div><p class="note">Matching sage hoodie and joggers · Headphone placement study</p><p><a href="./?play=1&amp;campers=1">Play as London in Realm World</a></p></main>
+<script type="module">
+import * as T from './vendor/three.module.js';import {makeHero} from './clay-avatar/hero.js?v=164';import {YOUNG_LONDON} from './clay-avatar/young-london.js';import {SoftRenderer} from './soft.js?v=164';
+for(const [i,canvas] of [...document.querySelectorAll('canvas')].entries()){
+const scene=new T.Scene(), camera=new T.PerspectiveCamera(31,410/430,.1,20);camera.position.set(0,1.12,3.9);camera.lookAt(0,.97,0);
+const key=new T.DirectionalLight(0xffead2,2.35);key.position.set(-2,4,3);scene.add(key,new T.HemisphereLight(0xfff5e4,0xad8b75,2.0));
+const avatar=makeHero({detail:'full',bag:i===1});avatar.setCamper(YOUNG_LONDON,YOUNG_LONDON.cut);scene.add(avatar.root);if(!i)avatar.posePicker(.8,.016,-1,true);else avatar.pose(0,0,0,1);
+avatar.root.rotation.y=i?-.34:.07;
+let renderer;try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setClearColor(0,0);}catch{renderer=new SoftRenderer({transparent:true});}
+renderer.setSize(410,430,false);renderer.render(scene,camera,undefined,{immediate:true});canvas.getContext('2d').drawImage(renderer.domElement,0,0);
+}
+</script>

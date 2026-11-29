@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Ichneumon | Realm World Creature Preview</title>
+<link rel="stylesheet" href="./ichneumon.css?v=1">
+<link rel="stylesheet" href="realm-clay-ui.css?v=165"></head>
+<body>
+<main>
+ <div id="wood" aria-hidden="true"></div>
+ <header><a id="back" href="./?view=trailRiders&amp;play=1&amp;campers=1">‹ Back to camp</a><span>PRIVATE CREATURE PREVIEW</span></header>
+ <div id="loader">The clearing is coming into view…</div>
+ <section class="journal" aria-labelledby="title">
+  <p class="eyebrow">A page from the woods</p>
+  <h1 id="title">The Ichneumon</h1>
+  <p id="story" role="status" aria-live="polite">Something low to the ground moves between the pines. It stops to listen.</p>
+  <div class="actions">
+   <button id="watch" type="button" disabled>Watch from here</button>
+   <button id="step" type="button" disabled>Step closer</button>
+   <button id="remedy" type="button" hidden>Try the lantern charm</button>
+   <button id="reset" class="subtle" type="button" hidden>Start over</button>
+  </div>
+ </section>
+ <div class="orbit" aria-label="Camera controls"><button id="left" type="button" aria-label="Orbit left">↶</button><button id="right" type="button" aria-label="Orbit right">↷</button><button id="pause" type="button" aria-pressed="false">Pause motion</button></div>
+ <noscript>JavaScript is needed for this preview.</noscript>
+</main>
+<script type="module" src="./ichneumon.js?v=3"></script>
+</body></html>

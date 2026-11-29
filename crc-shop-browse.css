@@ -1,0 +1,85 @@
+@font-face{font-family:"CRC Shop Lettering";src:url("./fonts/lobster/Lobster-Regular.ttf") format("truetype");font-display:swap}
+.crc-shop-launch,.crc-shop-menu button{border:0;border-radius:999px;color:#371c41;background:#ffdc99;font:700 1.05rem "CRC Shop Lettering",Georgia,serif;letter-spacing:.02em;cursor:pointer;padding:.65rem 1.1rem;text-shadow:none;box-shadow:0 .18rem 0 #a96983}
+.crc-shop-launch[hidden]{display:none}
+.crc-shop-launch{position:fixed;z-index:13;right:max(12px,env(safe-area-inset-right));bottom:max(145px,calc(env(safe-area-inset-bottom) + 135px));min-height:44px}
+.crc-shop-menu{box-sizing:border-box;width:min(90vw,37rem);max-height:85dvh;overflow:auto;margin:auto;border:.25rem solid #d497a2;border-radius:2rem;background:linear-gradient(#fff7df,#ffebc6);color:#59344e;padding:clamp(1rem,4vw,2.15rem);text-align:center;box-shadow:0 .8rem 0 #5b3768,0 1.5rem 5rem #23153488;font-family:"CRC Shop Lettering",Georgia,serif}
+.crc-shop-menu::backdrop{background:#3629479b}
+.crc-shop-title,.crc-shop-menu h2{font:400 clamp(1.8rem,7vw,3rem)/1.08 "CRC Shop Lettering",Georgia,serif;margin:.30rem 0 1.15rem}
+.crc-shop-eyebrow{margin:0;color:#76516d;font-size:1.08rem}
+.crc-shop-list{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.crc-shop-menu .crc-shop-choice{min-height:52px;line-height:1.15;border:2px solid #ebba94}
+.crc-shop-menu .crc-shop-choice[aria-pressed="true"]{background:#e5bee5;border-color:#ac699b}
+.crc-shop-note{font:1rem/1.45 Georgia,serif;min-height:2.8em;margin:1.15rem 0}
+.crc-shop-menu .crc-shop-close{background:#82558e;color:#fff6df;min-height:44px}
+.crc-shop-menu button:focus-visible,.crc-shop-launch:focus-visible{outline:3px solid #52264f;outline-offset:3px}
+
+@media(pointer:coarse),(hover:none){#store-door:not([hidden])~.crc-shop-launch{bottom:max(215px,calc(env(safe-area-inset-bottom) + 201px))}}
+
+.crc-school-mark{display:inline-block;object-fit:contain;vertical-align:middle;margin-inline-end:.55rem;background:#fff8e8;border-radius:5px;padding:3px;box-sizing:border-box}
+
+.crc-shop-wallet{margin:0;color:#61416f;font:700 1rem Georgia,serif}.crc-fit-title{margin:.75rem 0 .6rem}.crc-shop-list+.crc-shop-list{margin-top:.85rem}.crc-shop-menu .crc-fit-action{display:block;margin:0 auto .8rem;background:#d5a5cf;color:#371c41}.crc-shop-menu .crc-fit-action[hidden]{display:none}
+
+.crc-pack-launch{position:fixed;z-index:2;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));padding:8px 14px;font-size:.92rem}
+main:has(#overview:not([hidden])) .crc-pack-launch,main:has(.camper-lab[open]) .crc-pack-launch{display:none}
+@media(pointer:coarse),(hover:none){.crc-pack-launch{bottom:max(135px,calc(env(safe-area-inset-bottom) + 114px))}}
+
+.crc-shop-list+.crc-shop-close{margin-top:1rem}
+
+/* A shop card inspired by the actual parlor. Actions stay visible on small screens. */
+.crc-shop-menu.ice-cube-menu{width:min(94vw,41rem);max-height:86dvh;background:#fff4d7;
+ border-color:#83b9ae;box-shadow:0 .5rem 0 #51897e,0 1.5rem 3rem #25192366;
+ padding:clamp(.8rem,2.8vw,1.5rem) clamp(.8rem,3.4vw,1.5rem) 0;
+ scroll-padding-bottom:9rem;text-align:left}
+.ice-cube-menu h2,.ice-cube-menu .crc-shop-eyebrow,.ice-cube-menu .crc-shop-wallet{text-align:center}
+.ice-cube-menu h2{color:#66354f;margin:.14rem 0 .48rem}
+.ice-cube-menu .crc-shop-wallet{font:600 clamp(.75rem,2.5vw,.94rem)/1.4 system-ui,sans-serif;color:#385852}
+.ice-cube-menu .ice-cube-shelves{display:block}
+.ice-cube-heading{font-size:1.16rem;margin:1rem 0 .45rem;color:#623951}
+.ice-cube-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(8.75rem,100%),1fr));gap:.48rem}
+.ice-cube-menu .ice-cube-choice{box-sizing:border-box;display:grid;grid-template-columns:1.42rem 1fr;align-items:center;gap:.18rem .4rem;min-height:60px;padding:.44rem .5rem;text-align:left;border-radius:1rem;font:700 .85rem/1.06 system-ui,sans-serif;background:#ffedbf;box-shadow:0 .11rem 0 #b77983}
+.ice-cube-menu .ice-cube-choice[aria-pressed=true]{background:#d6eae1;border-color:#4e8678}
+.ice-cube-swatch{width:1.4rem;height:1.4rem;border-radius:55% 50% 42% 48%;background:var(--scoop);grid-row:span 2;
+ border:1px solid #55354b55;box-shadow:inset -.17rem -.2rem .31rem #653c3f3a,inset .13rem .15rem .26rem #fffbdfad}
+.ice-cube-choice small{font-size:.69rem;color:#72475c}
+.ice-cube-actions{position:sticky;bottom:0;z-index:1;margin-top:.9rem;background:#fff4d7;padding:.54rem 0 .72rem;display:grid;
+ grid-template-columns:minmax(0,2fr) auto;gap:.44rem;border-top:2px solid #e5c797;align-items:start}
+.ice-cube-actions[hidden]{display:none}
+.ice-cube-actions .crc-shop-note{grid-column:1/-1;margin:0;min-height:0;font:500 .82rem/1.3 system-ui,sans-serif}
+.ice-cube-actions .crc-fit-action{margin:0;width:100%;min-height:44px;padding:.4rem .58rem;font-size:.94rem;background:#bde1d4}
+.ice-cube-actions .crc-shop-close{grid-column:2;padding:.38rem .65rem;font-size:.94rem}
+
+/* The molded plum shell needs its own light ink. Do not inherit the
+   dark counter typography on the dark backpack / general shop shell. */
+body .crc-shop-menu:not(.ice-cube-menu){
+ background:linear-gradient(152deg,#5f486e,#453350 49%,#34283b);
+ color:#fff5e8;
+}
+.crc-shop-menu:not(.ice-cube-menu) :is(.crc-shop-eyebrow,.crc-shop-wallet,.crc-fit-title,.crc-shop-note){
+ color:#fff0da;
+}
+.crc-shop-menu .crc-shop-wallet,.crc-shop-menu .crc-shop-note{
+ font-family:system-ui,sans-serif;font-size:1rem;line-height:1.45;
+}
+.crc-shop-menu .crc-fit-title{font:700 1rem/1.35 system-ui,sans-serif}
+.crc-shop-menu .crc-pack-guide{
+ margin:.8rem 0 .25rem;min-height:46px;
+ background:#d8efe1;color:#21463b;font:700 1rem/1.2 system-ui,sans-serif;
+}
+.crc-shop-menu .crc-pack-guide[hidden]{display:none}
+@media(max-width:480px){.crc-shop-menu:not(.ice-cube-menu){width:min(94vw,37rem);padding:1rem}}
+
+/* The actual Ice Cube uses its exterior powder blue, not the shared plum UI.
+   Leave Jen's bakery and the Backpack on their own existing palettes. */
+.crc-shop-menu.ice-cube-blue{
+ background:#eef8fd;border-color:#65a3c0;color:#173a56;
+ box-shadow:0 .5rem 0 #4388aa,0 1.5rem 3rem #152a4666;
+ padding-block-start:clamp(1rem,3dvh,1.65rem);
+}
+.ice-cube-blue h2{line-height:1.23;padding:.10em 0 .15em;color:#143651}
+.ice-cube-blue :is(.crc-shop-eyebrow,.crc-shop-wallet,.ice-cube-heading,.ice-cube-choice small){color:#23516e}
+.ice-cube-blue .crc-shop-eyebrow{font-family:system-ui,sans-serif;font-weight:700;line-height:1.38;white-space:normal;overflow-wrap:anywhere}
+.ice-cube-blue .ice-cube-choice{background:#dceff9;color:#173a56;border-color:#9bc8dd;box-shadow:0 .11rem 0 #7cabc1}
+.ice-cube-blue .ice-cube-choice[aria-pressed=true]{background:#b8ddf0;border-color:#4388aa}
+.ice-cube-blue .ice-cube-actions{background:#eef8fd;border-color:#9bc8dd}
+.ice-cube-blue .crc-fit-action{background:#c3e4f2;color:#143651;box-shadow:0 .18rem 0 #7cabc1}
+.ice-cube-blue .crc-shop-close{background:#346783;color:#fff;box-shadow:0 .18rem 0 #23516e}

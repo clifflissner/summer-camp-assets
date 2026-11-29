@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="580" viewBox="0 0 448 580">
+<rect width="448" height="580" fill="#ead8a9"/><rect x="17" y="17" width="414" height="546" rx="12" fill="#f7e5b8" stroke="#6e3446" stroke-width="3"/>
+<text x="224" y="81" text-anchor="middle" fill="#6e3446" font-family="Georgia" font-size="49" font-weight="bold">QUAD DAYS</text>
+<text x="224" y="116" text-anchor="middle" fill="#4e675e" font-family="Georgia" font-size="17" letter-spacing="3">THE CAMPUS EDITION</text>
+<svg x="38" y="142" width="372" height="347" viewBox="0 0 372 347">
+<rect width="372" height="347" fill="#89a7aa"/><circle cx="290" cy="75" r="47" fill="#eebd77"/>
+<path d="M0 197Q80 150 170 191T372 174V347H0" fill="#71865e"/><path d="M68 205V132h35v-49l35-31 35 31v49h32v73z" fill="#bc7964"/><path d="M92 132h20m-1 15h63m-56 29h50" stroke="#eed6ac" stroke-width="8"/><circle cx="138" cy="101" r="11" fill="#f5dfaf"/><path d="M138 95v7l6 1" fill="none" stroke="#6b4b48" stroke-width="2"/>
+<path d="M0 327l138-109h68L372 347H0" fill="#caa575"/>
+<g transform="translate(111 176)">
+<path d="M-31 82Q-41 63-28 42Q-17 29 0 28Q22 30 30 54L32 87Z" fill="#643f57"/>
+<path d="M-23 72l-8 62m54-62 7 63" stroke="#7c516a" stroke-width="18" stroke-linecap="round"/>
+<path d="M-12 126l-6 44m30-44 6 44" stroke="#3c5261" stroke-width="20" stroke-linecap="round"/>
+<path d="m-19 170-10 3m47-3 11 3" stroke="#ead7a4" stroke-width="9" stroke-linecap="round"/>
+<circle cy="10" r="22" fill="#9c5b44"/><path d="M-24 12Q-29-23-4-19Q16-24 24-5L17 4Q5-4-10 2L-18 15Z" fill="#342932"/>
+<path d="M-7 15q7 7 14 0" fill="none" stroke="#54362f" stroke-width="2" stroke-linecap="round"/><path d="M-32 95l27-6 6 32-26 6z" fill="#dbad62"/>
+</g>
+<g transform="translate(186 190)">
+<path d="M-27 123V58Q-26 36 0 33Q24 37 28 61V123Z" fill="#e0ae55"/><path d="m-18 114 2 49m34-49-1 49" stroke="#546963" stroke-width="17" stroke-linecap="round"/><path d="m-18 166-9 2m45-2 11 2" stroke="#563a4f" stroke-width="10" stroke-linecap="round"/>
+<circle cy="11" r="21" fill="#d19871"/><path d="M-22 17Q-33-20 0-17Q30-18 23 12L16 7L11 0Q-4 13-23 4Z" fill="#783f3b"/><circle cx="25" cy="4" r="12" fill="#783f3b"/><path d="M-6 15q6 8 13 0" fill="none" stroke="#854f48" stroke-width="2" stroke-linecap="round"/>
+<path d="M-27 90q20 17 47-8" fill="none" stroke="#d7995d" stroke-width="13" stroke-linecap="round"/><path d="m3 72 22-8 8 24-23 9z" fill="#6a7d78"/>
+</g>
+<g transform="translate(255 164)">
+<path d="M-26 129V56Q-24 34 0 34Q27 35 29 60L25 129Z" fill="#4f727d"/><path d="m-15 123-2 53m31-53 3 53" stroke="#754f48" stroke-width="18" stroke-linecap="round"/><path d="m-18 178-8 3m43-3 10 3" stroke="#f4deb2" stroke-width="9" stroke-linecap="round"/>
+<circle cy="12" r="21" fill="#efbb92"/><path d="M-22 12Q-28-15-7-20Q15-23 24 2L18 12L14 4L-9 5Z" fill="#ac7443"/>
+<path d="M-6 19q6 6 12 0" fill="none" stroke="#894f46" stroke-width="2" stroke-linecap="round"/><path d="M-31 48q14-12 21 1v44h-20z" fill="#bd6a52"/>
+</g></svg>
+<text x="224" y="530" text-anchor="middle" font-family="Georgia" font-size="19" fill="#6e3446" letter-spacing="2">MEET YOU ON THE QUAD</text></svg>

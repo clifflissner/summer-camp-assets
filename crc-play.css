@@ -1,0 +1,379 @@
+/* Handmade camp-brand shapes, not system icons. */
+:root{--ink:#382442;--ink-lite:#584059;--cream:#fff0d2;--outline:#62456e;--dusk:#6e4a84}
+body{font-family:"Avenir Next Rounded","Nunito",sans-serif}
+header div{padding:13px 19px 11px;background:#53386beF;border:2px solid #f7d7ad;border-radius:24px 20px 22px 19px;box-shadow:0 5px 0 #3120418c,0 8px 19px #2e22433d;transform:rotate(-.75deg)}
+header strong{font:400 clamp(24px,3vw,36px)/.97 Lobster,serif;letter-spacing:.015em;color:#fff0cf;text-shadow:0 2px #453052}
+header span{color:#f9d6a7;font-weight:800;letter-spacing:.026em;margin-top:5px}
+header nav{flex-wrap:wrap;justify-content:end}
+button,#store-door,#nook-service,#bell,#night,#hop{font:800 16px/1.2 "Avenir Next Rounded",sans-serif;color:#fff0d4;background:linear-gradient(175deg,#89639d,#68467f);border:2px solid #f4dbac;border-radius:999px;box-shadow:0 4px 0 #492d597d,0 7px 12px #35244237;text-shadow:0 1px #392944;transition:transform .18s ease,filter .18s ease}
+button:hover{filter:brightness(1.10);transform:translateY(-1px)}
+button:active{transform:translateY(2px)}
+#map,#store-door{background:linear-gradient(172deg,#9b6ca5,#77458d)}
+#store-door,#nook-service{padding:10px 17px}
+#hint{color:#fff1d6;background:#4c345ce8;border:1px solid #f7dcb0;border-radius:999px;box-shadow:0 3px 9px #2f20364d}
+.keyhint{display:inline-grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:#fff0d526;color:#fff1d8}
+#hop{display:none;position:fixed;right:max(15px,env(safe-area-inset-right));bottom:max(75px,calc(env(safe-area-inset-bottom) + 69px));width:60px;height:60px;padding:0}
+#store-door:not([hidden])~#hop,#nook-service:not([hidden])~#hop{bottom:max(142px,calc(env(safe-area-inset-bottom) + 132px))}
+#move{border-color:#ffedd6aa;background:#51396988;box-shadow:inset 0 0 0 4px #f6d6ff26}
+#move i{background:radial-gradient(circle at 34% 20%,#fff4df,#e3adef 56%,#9565b2 100%);box-shadow:0 3px #50316870}
+#overview{border-radius:25px;background:#f5e6cc;border:3px solid #764c89}
+#overview button{white-space:nowrap}
+@media(pointer:coarse),(hover:none){body[data-view=camp] #hop{display:block}.keyhint{display:none}}
+@media(max-width:525px){
+ header div{padding:9px 12px;align-self:flex-start}
+ header span{font-size:10px}
+ header nav{gap:5px;max-width:56vw}
+ header button{font-size:13px;padding-inline:10px;min-height:43px}
+ #hint{max-width:64vw;padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+#town-talk{position:fixed;top:max(89px,calc(env(safe-area-inset-top) + 80px));left:max(12px,env(safe-area-inset-left));width:min(226px,68vw);padding:.7rem .9rem;border:2px solid #ebc595;border-radius:18px 16px 19px 6px;color:#412c50;background:#fff0d7ed;box-shadow:0 3px 0 #734e816b;pointer-events:none}
+#town-talk strong{display:block;font-family:Lobster,serif;font-size:1.13rem;font-weight:400;margin-bottom:2px}
+#town-talk span{font-size:.88rem;line-height:1.24;display:block}
+body:has(.crc-shop-launch:not([hidden])) #store-door{bottom:max(111px,calc(env(safe-area-inset-bottom) + 108px))}
+#bell:hover,#bell:active{transform:translateX(-50%)}
+
+header nav button{font-family:Lobster,serif;font-weight:400;font-size:17px}
+@media(max-width:525px){header nav button{font-size:14px}}
+
+/* Leave a real touch target above the map without covering the camp plan. */
+#overview:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.35rem;padding:clamp(7px,1.4vw,16px);color:#452c51}
+#overview .crc-map-bar{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#overview .crc-map-bar button{position:static;min-width:44px;padding-inline:clamp(7px,2vw,15px)}
+#overview .crc-map-zoom{display:flex;align-items:center;gap:3px}
+#overview .crc-map-zoom button:disabled{opacity:.64;cursor:default}
+#overview #diagram{touch-action:none;cursor:grab;min-height:0;overflow:hidden;border-radius:13px;background:#e9d6b7}
+#overview #diagram:active{cursor:grabbing}
+#overview #diagram:focus-visible{outline:3px solid #764c89;outline-offset:1px}
+#map-help{font-size:clamp(.76rem,1.7vw,.925rem);margin:2px 0}
+/* Keep the walkthrough branding out of the phone player's main sightline. */
+@media(max-width:525px) and (orientation:portrait){
+ header div{padding:7px 10px;border-radius:17px 15px 16px 14px}
+ header strong{font-size:clamp(17px,4.5vw,22px)}
+ header span{font-size:9px;margin-top:3px}
+}
+.camper-lab{box-sizing:border-box;width:min(700px,calc(100% - 22px));max-height:calc(100dvh - 22px);padding:clamp(14px,3vw,28px);border:2px solid #e3c59b;border-radius:26px;color:#fff6e6;background:#3c2c45;overflow:auto;overscroll-behavior:contain}
+.camper-lab::backdrop{background:#25192acb}
+.camper-lab h1{font-size:clamp(24px,6vw,38px);line-height:1.05;margin:0 0 6px;color:#ffe2a8}
+.camper-lab p{margin:8px 0 14px;font-size:.96rem;line-height:1.35}
+.camper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.camper-grid button{display:flex:flex-direction:column;gap:5px;align-items:stretch;padding:6px;border:1px solid #cda780;border-radius:16px;background:#5f4767;color:#fff6e6;cursor:pointer;min-height:44px;font:inherit;font-size:.82rem}
+.camper-grid button:focus-visible,.camper-actions :focus-visible{outline:3px solid #ffd785;outline-offset:2px}
+.camper-grid button span:last-child{padding:2px 2px 5px}
+.camper-portrait{display:block;width:100%;aspect-ratio:1.1;height:auto;object-fit:contain;background:radial-gradient(ellipse at 48% 36%,#fff9ec,#e9dbc9);border-radius:12px}
+.camper-grid.camper-cuts button{justify-content:center;padding:8px;align-items:center}
+.camper-grid button[aria-pressed=true]{background:#855b8a;border-color:#ffce87}
+.camper-actions a{color:#ffdfac}
+@media(max-width:575px){.camper-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.camper-portrait{aspect-ratio:1.17}}
+
+/* A little stage, with the same rigs the player controls after selection. */
+.camper-lab{width:min(740px,calc(100% - 20px));padding:clamp(13px,2.7vw,24px)}
+.camper-stage{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;border:1px solid #a98c9b}
+.camper-sky{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:linear-gradient(var(--sky-top,#91a8bf) 1%,var(--sky-low,#f2d1a5) 61%,var(--meadow,#a7a77f))}
+.camper-sky .picker-landscape{position:absolute;inset:0;width:100%;height:100%;opacity:.88;z-index:1}
+.picker-dragon{position:absolute;left:var(--dragon-x,-10%);top:var(--dragon-y,40%);width:clamp(22px,5.5%,39px);height:auto;transform:translate(-50%,-50%) rotate(-8deg);fill:#34334b;opacity:var(--dragon-show,0);z-index:0;overflow:visible}
+.picker-dragon path{transform-origin:34px 21px}
+.picker-dragon-far-wing{opacity:.66;animation:picker-dragon-flap .91s ease-in-out -.18s infinite}
+.picker-dragon-near-wing{animation:picker-dragon-flap .91s ease-in-out infinite}
+@keyframes picker-dragon-flap{0%,100%{transform:scaleY(.95) rotate(-8deg)}46%{transform:scaleY(-.44) rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.picker-dragon{display:none}}
+/* The gutters are solid foreground mullions, not translucent strips that
+   inherit the sun or moon color as it passes across the sky. */
+@media (min-width:1051px) and (any-pointer:fine) and (not (any-pointer:coarse)){
+ .camper-select .camper-stage>.camper-grid{
+  --rail-color:color-mix(in srgb,var(--ridge,#586477) 24%,#412f49);
+  background:linear-gradient(to right,transparent 0 calc(33.333% - 2.7px),var(--rail-color) calc(33.333% - 2.7px) calc(33.333% + 6.4px),transparent calc(33.333% + 6.4px) calc(66.667% - 6.4px),var(--rail-color) calc(66.667% - 6.4px) calc(66.667% + 2.7px),transparent calc(66.667% + 2.7px));
+ }
+ .camper-select .camper-grid .camper-choice{border-color:#bda58f}
+}
+.picker-ridge{fill:var(--ridge,#829792)}.picker-meadow{fill:var(--meadow,#a7a77f)}
+.picker-sun,.picker-moon{position:absolute;transform:translate(-50%,-50%);border-radius:50%;z-index:0}
+.picker-sun{left:var(--sun-x);top:var(--sun-y);opacity:var(--sun-show,0);width:40px;aspect-ratio:1;background:#fff0b0;box-shadow:0 0 32px 12px #ffc997a0}
+.picker-moon{left:var(--moon-x);top:var(--moon-y);opacity:var(--moon-show,0);width:26px;aspect-ratio:1;background:#f5e9d4;box-shadow:0 0 20px #e2e7ffa0}
+.picker-stars{position:absolute;inset:0 0 40%;opacity:var(--star-show,0);background-image:radial-gradient(circle at 13% 27%,#fff5d8 1px,transparent 2px),radial-gradient(circle at 35% 13%,#fff5d8 1px,transparent 2px),radial-gradient(circle at 55% 32%,#fff5d8 1px,transparent 2px),radial-gradient(circle at 73% 16%,#fff5d8 1px,transparent 2px),radial-gradient(circle at 89% 26%,#fff5d8 1px,transparent 2px)}
+.camper-stage>.camper-grid{margin:0;padding:10px;gap:9px}
+.camper-grid .camper-choice{position:relative;min-width:0;align-items:stretch;gap:0;padding:0;border-radius:14px;overflow:hidden;background:#452a463b;border-color:#fff0d899;text-align:center}
+.camper-grid .camper-choice:focus-visible{outline-offset:-3px;z-index:1}
+.camper-grid .camper-choice span:last-child{padding:0}
+.camper-grid .camper-choice:hover,.camper-grid .camper-choice[data-cheering]{background:#ffe7c071;border-color:#ffecb4}
+.camper-grid .camper-choice[aria-disabled=true]{opacity:.7;cursor:default}
+.camper-stand{position:relative;display:block;height:clamp(116px,21vh,179px);background:radial-gradient(ellipse at 50% 39%,#fffae352,#fff7db00 68%)}
+.camper-stand::before{content:'';position:absolute;width:42%;height:13%;left:29%;bottom:2.5%;border-radius:50%;background:#2c1f376d;filter:blur(4px)}
+.camper-stand .camper-portrait{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:none}
+.camper-cheer{position:absolute;right:8%;top:8%;padding:3px 8px!important;border-radius:20px;background:#ffe3a1;color:#4e3050;font-weight:800;transform:rotate(8deg);box-shadow:0 2px 7px #3d224867}
+.camper-card-label{display:grid;gap:1px;padding:6px 4px 7px!important;background:#382844e8;color:#fff3db}
+.camper-card-label strong{font-weight:700;font-size:1rem;line-height:1.05}
+.camper-actions{padding-top:11px}
+.camper-stage-salon{border:0;overflow:visible}
+.camper-stage-salon .camper-sky{display:none}
+.camper-stage-salon>.camper-grid{padding:0}
+@media(max-width:575px){.camper-stage>.camper-grid{padding:6px;gap:6px}.camper-stand{height:clamp(85px,15.2dvh,140px)}.camper-card-label{padding:5px 3px!important}}
+
+/* Keep tap alternatives inside the viewport, away from iOS back gestures. */
+html,body,#world{overscroll-behavior:none}
+#touch-look{display:none}
+@media(pointer:coarse),(hover:none){
+ #touch-look{display:flex;position:fixed;z-index:1;right:max(83px,calc(env(safe-area-inset-right) + 78px));bottom:max(76px,calc(env(safe-area-inset-bottom) + 66px));gap:5px}
+ #touch-look button{width:44px;height:44px;padding:0;font-size:29px;touch-action:manipulation}
+ main:has(#overview:not([hidden])) #touch-look, main:has(dialog[open]) #touch-look{display:none}
+}
+
+/* One roomy stage on touch screens; the name chips browse and Play confirms. */
+.camper-lab.camper-select{position:fixed;border-radius:32px;background:linear-gradient(154deg,#5c416d,#32263c 72%);box-shadow:0 6px 0 #271b32}
+.camper-select h1{font-family:Lobster,Georgia,serif;font-weight:400;font-size:clamp(26px,5vw,42px);text-align:center;margin:0 36px 12px;line-height:1.08}
+.camper-select .camper-actions{position:absolute;top:8px;right:8px;padding:0}
+.camper-select .camper-actions :is(a,button){display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #d9b596;border-radius:50%;background:#4e3a5b;color:#ffefd7;text-decoration:none;font:500 28px/1 system-ui;box-shadow:none}
+.camper-select .camper-stage{border-radius:25px}
+.camper-portrait,.camper-stand{touch-action:none}
+.camper-stand{cursor:grab;user-select:none;-webkit-user-select:none}
+.camper-stand:active{cursor:grabbing}
+.camper-select .camper-swipe-hint{display:block;margin:8px auto 0;text-align:center;font:700 .75rem/1.2 system-ui;color:#f4dabf}
+@media(any-pointer:fine) and (not (any-pointer:coarse)) and (min-width:1051px){.camper-select .camper-swipe-hint{display:none}}
+.camper-choices{display:none}
+.camper-select .camper-choices:not([hidden]){display:grid;justify-items:center;gap:11px;margin-top:10px}
+.camper-names[hidden]{display:none!important}
+.camper-play-cta{width:min(100%,290px);min-height:48px;border:1px solid #fff0c8;border-radius:999px;background:linear-gradient(#ffe8a8,#ffbd82);color:#412849;text-shadow:none;box-shadow:0 4px 0 #a46966;font:800 1.14rem/1 system-ui}
+.camper-play-cta:focus-visible{outline:2px solid #fff6e6;outline-offset:-4px}
+@media(max-width:1050px),(any-pointer:coarse) and (max-width:1440px){
+ .camper-lab.camper-select:not(.camper-lineup){width:min(610px,calc(100% - 16px));max-height:calc(100dvh - 16px);padding:13px}
+ .camper-select:not(.camper-lineup) .camper-stage>.camper-grid{grid-template-columns:minmax(0,1fr);padding:0}
+ .camper-select:not(.camper-lineup) .camper-choice:not(.camper-featured){display:none}
+ .camper-select:not(.camper-lineup) .camper-choice{border:0;border-radius:0;background:#452a461a}
+ .camper-select:not(.camper-lineup) .camper-card-label{display:none}
+ .camper-select:not(.camper-lineup) .camper-stand{height:clamp(150px,calc(100dvh - 289px),540px);touch-action:none}
+ .camper-select:not(.camper-lineup) .camper-stand::before{width:34%;left:33%;height:8%;bottom:8%}
+ .camper-select:not(.camper-lineup) .camper-choices:not([hidden]){display:grid;justify-items:center;gap:11px;margin-top:10px}
+ .camper-names{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .camper-names button{min-width:0;min-height:44px;border:1px solid #b78daa;border-radius:999px;background:#735589;color:#fff6e6;padding:4px 5px;font:800 clamp(.79rem,3.2vw,1rem) system-ui;box-shadow:0 3px 0 #3e2b4d;touch-action:manipulation;cursor:pointer}
+ .camper-names button[aria-pressed=true]{background:linear-gradient(#fff1bd,#ffc881);color:#402a49;border-color:#ffe5a7}
+ .camper-names button:focus-visible,.camper-play-cta:focus-visible{outline:2px solid #fff6e6;outline-offset:-4px}
+ .camper-play-cta{width:min(100%,290px);min-height:48px;border:1px solid #fff0c8;border-radius:999px;background:linear-gradient(#ffe8a8,#ffbd82);color:#412849;text-shadow:none;box-shadow:0 4px 0 #a46966;font:800 1.24rem/1 system-ui}
+}
+@media(orientation:landscape) and (min-width:650px) and (max-width:1050px),(any-pointer:coarse) and (orientation:landscape) and (min-width:650px) and (max-width:1440px){
+ .camper-lab.camper-select:not(.camper-lineup)[open]{width:min(900px,calc(100% - 24px));display:grid;align-items:center;grid-template-columns:minmax(0,1.3fr) minmax(230px,1fr);grid-template-rows:auto 1fr auto;gap:9px 18px}
+ .camper-select:not(.camper-lineup) h1{grid-column:2;grid-row:1;margin:10px 24px 0}
+ .camper-select:not(.camper-lineup) .camper-stage{grid-column:1;grid-row:1/3}
+ .camper-select:not(.camper-lineup) .camper-stand{height:clamp(210px,calc(100dvh - 86px),540px)}
+ .camper-select:not(.camper-lineup) .camper-swipe-hint{grid-column:1;grid-row:3;margin:0 auto}
+ .camper-select:not(.camper-lineup) .camper-choices{grid-column:2;grid-row:2/4;margin:0;align-self:center}
+}
+
+/* Jump and Run must accept a second finger during an ongoing joystick drag. */
+#play-controls #hop,#touch-run,#hop{touch-action:none;user-select:none;-webkit-user-select:none}
+#touch-run{display:none}
+@media(pointer:coarse),(hover:none){
+ body[data-view=camp] #touch-run:not([hidden]){display:inline-flex;position:fixed;right:max(15px,env(safe-area-inset-right));bottom:max(145px,calc(env(safe-area-inset-bottom) + 139px));align-items:center;justify-content:center;min-width:60px;min-height:44px;padding:6px 8px}
+ #store-door:not([hidden])~#touch-run:not([hidden]),#nook-service:not([hidden])~#touch-run:not([hidden]){bottom:max(212px,calc(env(safe-area-inset-bottom) + 202px))}
+ main:has(#overview:not([hidden])) #touch-run:not([hidden]),main:has(dialog[open]) #touch-run:not([hidden]),body[data-view=camp] #hop[hidden]{display:none}
+ body[data-view=camp] #touch-run[aria-pressed=true]{background:#eed08d;color:#412d48}
+}
+#west-haze{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .75s;background:radial-gradient(ellipse at center,transparent 25%,#6d4b9463 62%,#4e326fa8 100%)}
+#west-haze.active{opacity:.82}
+#west-pack,#west-note{position:fixed;z-index:3;left:50%;transform:translateX(-50%);margin:0;color:#fff0d2;background:#4c365de8;border:1px solid #f2d5a6;border-radius:18px;text-align:center;pointer-events:none}
+#west-pack{top:max(97px,calc(env(safe-area-inset-top) + 79px));font-weight:750;padding:.4rem .67rem;font-size:.91rem;white-space:nowrap}
+#west-note{top:max(145px,calc(env(safe-area-inset-top) + 130px));padding:.55rem .8rem;max-width:min(420px,86vw);width:max-content;line-height:1.28}
+#west-action{position:fixed;z-index:5;left:50%;bottom:max(99px,calc(env(safe-area-inset-bottom) + 97px));transform:translateX(-50%);gap:8px;min-height:45px;padding:.55rem .85rem;white-space:nowrap}
+#west-action:not([hidden]){display:flex;align-items:center}
+#west-shop{max-width:min(440px,calc(100vw - 35px));padding:23px;border:2px solid #ddb582;border-radius:24px;background:#4b3c46;color:#fff0d2;box-shadow:0 12px 28px #2e20337a}
+#west-shop::backdrop{background:#271c2eaa}
+#west-shop h2{font:400 31px/1.1 Lobster,serif;margin:0}
+#west-shop button{min-height:46px;margin:.2rem}
+#west-shop button:disabled{opacity:.56;transform:none}
+#west-close{display:block}
+body:has(#west-action:not([hidden])) #store-door:not([hidden]){bottom:max(157px,calc(env(safe-area-inset-bottom) + 155px))}
+@media(max-width:525px){#west-pack,#west-note{font-size:.87rem}#west-action{bottom:max(92px,calc(env(safe-area-inset-bottom) + 83px))}}
+@media(prefers-reduced-motion:reduce){#west-haze{transition:none}}
+
+/* Phone play: move, look and jump without a row of permanent buttons. */
+#camp-menu,#menu-pack,#touch-help{display:none}
+@media(pointer:coarse),(hover:none){
+ header{z-index:15}
+ #camp-menu{display:block;pointer-events:auto;min-height:44px;padding:.55rem .95rem;font:750 .9rem/1.1 system-ui}
+ header nav#camp-tools{display:none;pointer-events:auto;position:absolute;top:calc(100% + 8px);right:0;width:min(184px,78vw);margin:0;padding:8px;gap:6px;max-height:calc(100dvh - 100px);overflow:auto;border:1px solid #f4dbac;border-radius:18px;background:#4c365df5;box-shadow:0 7px 18px #271b3169}
+ #camp-menu[aria-expanded=true]+#camp-tools{display:grid;grid-template-columns:minmax(0,1fr)}
+ #camp-tools button{width:100%;min-height:44px;font:750 .9rem/1.1 system-ui}
+ #camp-tools #menu-pack{display:block}
+ #camp-tools #touch-run:not([hidden]){position:static;min-height:44px}
+ body:not([data-view=camp]) #camp-tools #touch-run{display:none}
+ body[data-view=camp] #camp-tools #touch-help{display:block;margin:5px 3px 3px;color:#ffefcf;font:.79rem/1.35 system-ui}
+ #world,#world canvas{touch-action:none}
+ body[data-view=camp] #touch-look,
+
+ body[data-view=camp] #hint{display:none}
+ #hint{z-index:0}
+ html body main .crc-pack-launch{display:none}
+ #move{left:calc(env(safe-area-inset-left) + 18px);bottom:calc(env(safe-area-inset-bottom) + 18px);width:86px;height:86px}
+ #move[data-sprint]{border-color:#ffe2a1;background:#725184c9}
+ body[data-view=camp] #hop{right:calc(env(safe-area-inset-right) + 18px);bottom:calc(env(safe-area-inset-bottom) + 18px);width:58px;height:58px}
+ main:has(#overview:not([hidden])) header,main:has(#overview:not([hidden])) #move,
+ main:has(#overview:not([hidden])) #hop{display:none}
+ #west-action,#store-door,#nook-service,#bell,body:has(#west-action:not([hidden])) #store-door:not([hidden]){
+  left:50%;right:auto;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 107px);width:max-content;max-width:min(86vw,300px);min-height:44px;text-align:center;white-space:normal
+ }
+ html body .crc-shop-launch{left:50%;right:auto;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 107px)}
+ html body #store-door:not([hidden])~.crc-shop-launch{bottom:calc(env(safe-area-inset-bottom) + 163px)}
+ body:has(#west-action:not([hidden])) #store-door:not([hidden]){bottom:calc(env(safe-area-inset-bottom) + 163px)}
+ #west-pack{top:calc(env(safe-area-inset-top) + 62px)}
+ #west-note{top:calc(env(safe-area-inset-top) + 100px)}
+}
+
+/* A single contextual log action, with Drop available beside Deposit. */
+#west-controls{position:fixed;z-index:5;left:50%;bottom:max(99px,calc(env(safe-area-inset-bottom) + 97px));transform:translateX(-50%);display:flex;justify-content:center;gap:6px;width:max-content;max-width:min(88vw,360px);pointer-events:none}
+#west-controls #west-action,#west-controls #west-drop{position:static;transform:none;pointer-events:auto;min-height:44px;padding:.50rem .73rem}
+#west-controls #west-drop{font-size:.91rem;background:#5b4b68}
+#west-controls button[hidden]{display:none}
+@media(pointer:coarse),(hover:none){#west-controls{bottom:calc(env(safe-area-inset-bottom) + 107px)}}
+
+/* Crisply typeset sheets project onto the held book. The tabs are on the paper. */
+#build-guide-ui:not([hidden]){position:fixed;inset:0;z-index:20;pointer-events:none;font-family:system-ui}
+#guide-close{position:absolute;z-index:1;right:calc(env(safe-area-inset-right) + 16px);top:calc(env(safe-area-inset-top) + 16px);min-height:44px;padding:.52rem .86rem;pointer-events:auto}
+.guide-paper{visibility:hidden;position:absolute;top:0;left:0;transform-origin:0 0;width:180px;height:250px;display:flex;flex-direction:column;gap:4px;padding:10px 13px 7px;background:linear-gradient(90deg,#faeccd,#fff4db);color:#352922;box-shadow:inset 0 0 0 1px #bd956b;touch-action:none}
+.guide-paper[data-side=right]{background:linear-gradient(90deg,#f2deb8,#fff4de 15%)}
+#build-guide-ui[data-paper] .guide-paper{visibility:visible;pointer-events:auto}
+.guide-paper h2{font:800 20px/1 Georgia,serif;margin:2px 0 2px}
+.guide-kicker{font:800 10px/1.1 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#795046}
+.guide-paper svg{width:100%;height:83px;fill:none;stroke:#4e6251;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin:3px 0}
+#guide-cost{font:750 15.5px/1.1 system-ui;margin:3px 0 0;color:#604339}
+#guide-steps{margin:2px 0 0;padding-inline-start:1em;font:750 17px/1.17 system-ui}
+#guide-steps li+li{margin-top:6px}
+.guide-paper .page-tab{align-self:flex-end;margin-top:auto;min-height:47px;background:#eed197;border:1px solid #ba8c58;border-radius:13px 13px 3px 13px;box-shadow:none;text-shadow:none;color:#56352d;padding:5px 11px;font:800 14px/1.15 system-ui}
+.guide-paper[data-side=left] .page-tab{align-self:flex-start;border-radius:13px 13px 13px 3px}
+#guide-notice:not([hidden]){position:fixed;z-index:18;left:50%;top:calc(env(safe-area-inset-top) + 63px);transform:translateX(-50%);padding:.55rem .75rem;margin:0;width:max-content;max-width:86vw;border-radius:12px;background:#4c345cef;border:1px solid #e7c995;text-align:center}
+body[data-build-guide] main>:not(#world):not(#build-guide-ui){visibility:hidden}
+#camp-menu-title{display:none}
+@keyframes camp-menu-pop{from{opacity:0;scale:.82;translate:7vw -5vh}to{opacity:1;scale:1;translate:0 0}}
+@media(pointer:coarse),(hover:none),(max-width:680px){
+ header{z-index:15}
+ #camp-menu{display:block;pointer-events:auto;min-height:44px;padding:.55rem .95rem;font:750 .9rem/1.1 system-ui}
+ header nav#camp-tools{display:none;position:fixed;pointer-events:auto;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(87vw,410px);max-width:none;max-height:calc(100dvh - 90px);overflow:auto;margin:0;padding:clamp(13px,4vw,21px);gap:10px;border:3px solid #f9ddb5;border-radius:35px 31px 36px 29px;background:linear-gradient(158deg,#714a87,#443051);box-shadow:0 8px 0 #31243a,0 20px 55px #2b203e80;overscroll-behavior:contain}
+ #camp-menu[aria-expanded=true]+#camp-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));animation:camp-menu-pop .18s ease-out both}
+ main:has(#camp-menu[aria-expanded=true])::before{content:"";position:fixed;inset:0;z-index:14;background:#28193c66;pointer-events:none}
+ #camp-menu-title{display:block;margin:0 0 2px;grid-column:1/-1;text-align:center;font:normal clamp(29px,7vw,43px)/1 Lobster,Georgia,serif;color:#fff0cb}
+ #camp-tools button:not([hidden]){width:100%;min-height:54px;padding:9px 11px;font:850 clamp(15px,4.2vw,19px)/1.08 system-ui;white-space:normal;border-radius:999px}
+ #camp-tools #open-build-guide:not([hidden]){grid-column:1/-1;color:#4a2d4a;background:linear-gradient(#ffe8ac,#edbd83);text-shadow:none;min-height:61px;font-size:clamp(19px,5vw,24px)}
+ #camp-tools #menu-pack{display:block}
+ #camp-tools #touch-run:not([hidden]){display:inline-flex;align-items:center;justify-content:center;position:static;grid-column:1/-1;justify-self:center;min-height:44px;width:min(100%,150px);font-size:15px}
+ body:not([data-view=camp]) #camp-tools #touch-run{display:none}
+ body[data-view=camp] #camp-tools #touch-help{display:block;grid-column:1/-1;text-align:center;margin:0;color:#fff0d5;font:500 .8rem/1.24 system-ui}
+ html body main .crc-pack-launch{display:none}
+ main:has(#overview:not([hidden])) header{display:none}
+}
+@media(prefers-reduced-motion:reduce){#camp-menu[aria-expanded=true]+#camp-tools{animation:none}}
+
+.camper-choice[data-cheering] .camper-stand::before{opacity:calc(1 - .50 * var(--cheer-height,0));scale:calc(1 - .32 * var(--cheer-height,0))}
+.camper-cheer{z-index:2}
+.camper-choice[data-cheering] .camper-cheer{animation:camper-yes-pop .48s .30s cubic-bezier(.2,1.5,.4,1) both}
+/* The burst is confined to the portrait: no full-screen flash or light strobe. */
+.camper-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;visibility:hidden}
+.camper-choice[data-cheering] .camper-burst{visibility:visible}
+.camper-bolts,.camper-charge,.camper-sparks{position:absolute;inset:0;width:100%;height:100%}
+.camper-bolts path{fill:none;stroke:#ebfdff;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 0 3px #90f6ff) drop-shadow(0 0 8px #629dfd)}
+.camper-choice[data-cheering] .camper-bolts path{animation:camper-bolt .65s .15s ease-out both}
+.camper-choice[data-cheering] .camper-bolts .camper-bolt-right{animation-delay:.20s;stroke:#fff2c2;filter:drop-shadow(0 0 3px #fff0aa) drop-shadow(0 0 7px #efa24f)}
+.camper-charge{opacity:0;background:radial-gradient(ellipse at 50% 54%,transparent 21%,#9feaff65 37%,#f9baf53b 53%,transparent 70%)}
+.camper-choice[data-cheering] .camper-charge{animation:camper-aura .79s .1s ease-out both}
+.camper-sparks i{position:absolute;top:var(--oy);left:50%;width:4px;height:13px;border-radius:50%;background:var(--spark);opacity:0;box-shadow:0 0 6px var(--spark)}
+.camper-sparks i:nth-child(4n){width:7px;height:7px;clip-path:polygon(50% 0%,64% 37%,100% 50%,64% 64%,50% 100%,37% 64%,0 50%,37% 37%)}
+.camper-sparks i:nth-child(5n){width:4px;height:4px}
+.camper-sparks-launch{--oy:84%;--when:115ms;--length:550ms}
+.camper-sparks-apex{--oy:44%;--when:290ms;--length:625ms}
+.camper-sparks-land{--oy:84%;--when:655ms;--length:430ms}
+.camper-choice[data-cheering] .camper-sparks i{animation:camper-electric-spark var(--length) calc(var(--when) + var(--lag)) cubic-bezier(.1,.65,.25,1) both}
+@keyframes camper-yes-pop{0%{opacity:0;transform:rotate(-12deg) scale(.5)}45%{opacity:1;transform:rotate(11deg) scale(1.27)}100%{transform:rotate(8deg) scale(1)}}
+@keyframes camper-bolt{0%{opacity:0;transform:scale(.88)}29%{opacity:.93;transform:scale(1)}51%{opacity:.84}100%{opacity:0;transform:scale(1.08)}}
+@keyframes camper-aura{0%{opacity:0;scale:.68}37%{opacity:.8}100%{opacity:0;scale:1.12}}
+@keyframes camper-electric-spark{0%{opacity:0;transform:rotate(var(--twist)) scale(.4)}12%{opacity:1}53%{opacity:.91}100%{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--twist)) scale(.26)}}
+@media(prefers-reduced-motion:reduce){.camper-choice[data-cheering] .camper-cheer{animation:none}.camper-choice[data-cheering] .camper-burst{display:none}.camper-choice[data-cheering] .camper-burst *{animation:none}}
+
+@media(prefers-reduced-motion:no-preference){
+ .camper-choice[data-cheering] .camper-stand{background:radial-gradient(ellipse at 50% 55%,#5662897a,#332b5766 59%,#44335b38)}
+ .camper-burst::after{content:'';position:absolute;bottom:8%;left:50%;width:80%;height:15%;border:2px solid #a4f4ff;border-radius:50%;opacity:0;box-shadow:0 0 8px #83cfff;transform:translateX(-50%) scale(.15)}
+ .camper-choice[data-cheering] .camper-burst::after{animation:camper-landing-ring .44s .65s ease-out both}
+}
+@keyframes camper-landing-ring{0%{opacity:0;transform:translateX(-50%) scale(.18)}18%{opacity:.9}100%{opacity:0;transform:translateX(-50%) scale(1.12)}}
+
+/* Handwritten field journal, not a floating construction menu. */
+.guide-paper{box-sizing:border-box;background:repeating-linear-gradient(0deg,#a7855c14 0 1px,transparent 1px 15px),linear-gradient(90deg,#f3e1b7,#fff6df);border:1px solid #ba9367}
+.guide-paper[data-side=right]{background:repeating-linear-gradient(0deg,#a7855c14 0 1px,transparent 1px 15px),linear-gradient(90deg,#eacfa4,#fff2d6 16%)}
+.guide-paper h2{color:#355443}
+.guide-paper svg{height:83px}
+.guide-paper #guide-steps{font:700 13.4px/1.16 Georgia,serif}
+#guide-note{margin:4px 0 0;font:italic 12px/1.13 Georgia,serif;color:#694d3c}
+#guide-build{min-height:36px;align-self:start;margin:3px 0 0;padding:5px 10px;border-radius:99px;background:#3a694f;border:1px solid #315341;color:#fff6d5;text-shadow:none;font:800 14px/1.15 system-ui}
+#guide-build[hidden]{display:none}
+.guide-paper .page-tab{min-height:42px;font-size:13px}
+#guide-close{width:44px;height:44px;padding:0;border-radius:50%;font:500 27px/1 system-ui}
+#guide-notice:not([hidden]){z-index:22;visibility:visible!important}
+#build-place:not([hidden]){position:fixed;z-index:7;left:50%;bottom:calc(env(safe-area-inset-bottom) + 116px);transform:translateX(-50%);width:max-content;max-width:min(87vw,360px);padding:.60rem .76rem;text-align:center;color:#fff0cc;background:#443455ed;border:1px solid #f4d6a3;border-radius:24px;box-shadow:0 5px 0 #2b203b}
+#build-place p{margin:0 0 7px;font:700 .9rem/1.2 system-ui}
+#build-place button{min-height:44px}
+#build-place button:disabled{opacity:.44;cursor:not-allowed}
+#build-place div{display:flex;gap:7px;justify-content:center}
+
+body:has(#build-place:not([hidden])) #hint{visibility:hidden}
+
+/* Mobile welcome: play first, with a small optional Home Screen helper. */
+#realm-welcome{position:fixed;box-sizing:border-box;max-width:none;width:min(490px,calc(100vw - 24px));max-height:calc(100dvh - max(26px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 16px));margin:auto;padding:clamp(15px,4vw,27px);overflow:auto;overscroll-behavior:contain;text-align:center;color:#fff4df;border:2px solid #f6d7a4;border-radius:34px;background:radial-gradient(ellipse at 49% 20%,#845d95,#503a65 64%,#3c2e4a);box-shadow:0 7px 0 #2b2036,0 24px 65px #24182d80}
+#realm-welcome::backdrop{background:radial-gradient(ellipse at 50% 40%,#85629c,#2e253c)}
+.welcome-badge{width:clamp(62px,16vw,96px);margin:0 auto 7px;border-radius:27%;overflow:hidden;border:2px solid #eef1c8;transform:rotate(-5deg);box-shadow:0 4px 0 #362941}
+.welcome-badge img{display:block;width:100%;height:auto}
+#realm-welcome h1{margin:0;font:400 clamp(39px,10vw,68px)/1.03 Lobster,Georgia,serif;color:#ffe7b5;text-shadow:0 4px #4e335d}
+.welcome-lead{margin:10px 0 14px;font:750 clamp(16px,4.7vw,21px)/1.22 system-ui}
+#realm-welcome-play{min-height:55px;width:min(100%,315px);background:linear-gradient(#ffe8ae,#ffc47f);border:2px solid #fff0cd;border-radius:999px;color:#432b4d;text-shadow:none;box-shadow:0 5px 0 #a7676c;font:900 22px/1 system-ui}
+#realm-welcome :focus-visible{outline:3px solid #fff2c9;outline-offset:3px}
+#realm-welcome details{max-width:360px;margin:15px auto 0}
+#realm-welcome summary{list-style:none;display:grid;place-items:center;min-height:44px;padding:4px;font:700 .86rem/1.25 system-ui;color:#f6e4cf;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+#realm-welcome summary::-webkit-details-marker{display:none}
+#realm-welcome ol{margin:0;text-align:left;padding:10px 10px 10px 29px;background:#f9e4c7;color:#432e4b;border-radius:15px;font:550 .9rem/1.28 system-ui}
+#realm-welcome li+li{margin-top:7px}
+#realm-welcome details p{margin:6px 0 0;font-size:.78rem;color:#f6e4cf}
+@media(max-height:510px) and (orientation:landscape){
+ #realm-welcome{padding:13px 20px}
+ .welcome-badge{width:55px}
+ .welcome-lead{margin:6px 0 9px}
+ #realm-welcome details{margin-top:8px}
+}
+
+/* Keep the landscape behind the active card visible, including on touch. */
+.camper-select .camper-grid .camper-choice:not([data-cheering]),
+.camper-select .camper-grid .camper-choice:not([data-cheering]):hover{background:#452a4617}
+.camper-select .camper-stand{background:radial-gradient(ellipse at 50% 39%,#fffae32a,#fff7db00 68%)}
+
+.camper-select.camper-lineup .camper-grid .camper-choice{border-color:#bda58f}
+.camper-select.camper-lineup .camper-stage>.camper-grid{--rail-color:color-mix(in srgb,var(--ridge,#586477) 24%,#412f49);
+ background:linear-gradient(to right,transparent 0 calc(33.333% - 2.7px),var(--rail-color) calc(33.333% - 2.7px) calc(33.333% + 6.4px),transparent calc(33.333% + 6.4px) calc(66.667% - 6.4px),var(--rail-color) calc(66.667% - 6.4px) calc(66.667% + 2.7px),transparent calc(66.667% + 2.7px))}
+@media(max-width:575px){
+ .camper-select.camper-lineup .camper-stage>.camper-grid{background:linear-gradient(to right,transparent 0 calc(50% - 3px),var(--rail-color) calc(50% - 3px) calc(50% + 3px),transparent calc(50% + 3px))}
+ .camper-select.camper-lineup .camper-stand{height:clamp(83px,14.8dvh,122px)}
+ .camper-select.camper-lineup .camper-card-label strong{font-size:.87rem}
+}
+@media(max-height:575px) and (orientation:landscape){
+ .camper-select.camper-lineup .camper-stand{height:clamp(78px,20dvh,112px)}
+ .camper-select.camper-lineup h1{font-size:clamp(21px,4vh,34px);margin-bottom:7px}
+}
+
+/* Pocket field journal: chunky illustrated cards printed into the held pages. */
+#build-guide-ui[data-paper] #guide-close{visibility:hidden}
+.guide-paper{border-radius:9px;gap:4px;padding:10px 11px 8px;box-shadow:inset 0 0 0 1px #b98e557d}
+.guide-sheet-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:31px}
+.guide-paper .guide-kicker{align-self:flex-start;display:inline-block;padding:4px 7px;border-radius:999px;background:#dbbfe8;color:#53386a;font:800 9px/1.1 system-ui}
+.guide-sheet-top .guide-kicker{align-self:auto}
+#guide-paper-close{position:relative;min-width:52px;min-height:31px;padding:4px 7px;border-radius:999px;
+ background:linear-gradient(#88639a,#674c78);border:1px solid #f9e5f6;color:#fff7e7;text-shadow:none;font:800 11px/1.05 system-ui}
+#guide-paper-close::after{content:'';position:absolute;inset:-7px -4px}
+.guide-paper h2{font:900 21px/.98 "Avenir Next Rounded",system-ui;color:#3d5451;margin:1px 0 2px;letter-spacing:-.025em}
+.guide-paper svg{height:87px;margin:3px 0 0;padding:6px;box-sizing:border-box;border-radius:19px;background:#d5e5c1;border:1px solid #b3c294;stroke:#4a6150}
+#guide-cost{background:#f3d291;border:1px solid #d5a960;border-radius:12px;color:#5c3927;padding:5px 7px;font:850 12px/1.08 system-ui;margin-top:3px}
+.guide-paper #guide-steps{list-style:none;margin:0;padding:0;counter-reset:journal;display:grid;gap:4px;font:740 11px/1.15 system-ui}
+#guide-steps li{counter-increment:journal;display:flex;align-items:center;gap:5px;border-radius:11px;background:#eadce9;color:#3f2a47;padding:4px;margin:0}
+#guide-steps li::before{content:counter(journal);flex:none;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#624774;color:#fff6df;font-size:9px}
+#guide-note{font:italic 10px/1.05 Georgia,serif;margin:1px 2px}
+#guide-build{min-height:29px;margin:1px 0 0;padding:4px 9px;font-size:11px}
+.guide-paper .page-tab{min-height:30px;padding:3px 8px;border-radius:12px;font-size:10px;margin-top:auto}
+
+/* Owner playtest knob, outside the menu so testers can hit it mid-walk. */
+#test-rain:not([hidden]){position:absolute;left:0;top:calc(100% + 7px);z-index:2;pointer-events:auto;
+ min-height:44px;padding:.46rem .86rem;white-space:nowrap;font-weight:850;
+ background:linear-gradient(173deg,#795996,#493759);border-color:#e8c7ed}
+#test-rain[aria-pressed=true]:not([hidden]){background:linear-gradient(173deg,#ffe5af,#efba83);color:#442e47;text-shadow:none;border-color:#fff0c9}
+#test-rain[disabled]{opacity:.55}

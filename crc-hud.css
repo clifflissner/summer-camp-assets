@@ -1,0 +1,72 @@
+/* Small controls around the edges, with the camp itself taking center stage. */
+:root{--hud-left:max(11px,env(safe-area-inset-left));--hud-right:max(11px,env(safe-area-inset-right));--hud-top:max(11px,env(safe-area-inset-top));--hud-bottom:max(10px,env(safe-area-inset-bottom))}
+#camp-hud{position:fixed;inset:0;pointer-events:none;z-index:12;color:#fff3d5}
+#camp-hud .hud-layer{position:absolute}
+#camp-hud button{pointer-events:auto}
+#camp-hud [hidden]{display:none!important}
+#camp-hud-left{top:var(--hud-top);left:var(--hud-left);display:flex;align-items:start;gap:6px}
+#camp-hud-left>button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:.45rem .69rem;white-space:nowrap;font:800 clamp(.76rem,1.55vw,.97rem)/1.12 system-ui}
+#camp-hud-left #open-build-guide{background:linear-gradient(#ffebb4,#efbc81);color:#4b3048;text-shadow:none}
+#camp-hud-left #open-build-guide svg{width:18px;height:18px;fill:#d38d56;stroke:#694451;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#camp-hud #camp-menu>span{font-size:1.05em;opacity:.82}
+#camp-hud-status{top:var(--hud-top);right:var(--hud-right);margin:0;display:flex;align-items:stretch;gap:5px;pointer-events:none}
+#camp-hud-status>div{min-width:clamp(63px,8.9vw,104px);text-align:center;padding:4px 7px;border:1px solid #f3ceaeab;border-radius:13px;box-shadow:inset 0 1px #fff0ff55,0 2px 3px #23172c7a;background:linear-gradient(169deg,#614872f7,#32283aee)}
+#camp-hud-status dt{color:#fff0d1;font:680 clamp(.61rem,1.25vw,.77rem)/1.18 system-ui;white-space:nowrap}
+#camp-hud-status dd{margin:2px 0 0;font:820 clamp(.9rem,1.85vw,1.12rem)/1.05 system-ui;font-variant-numeric:tabular-nums}
+#camp-hud-status .hud-gold dd{color:#ffdb82}
+#camp-hud-status .hud-peach dd{color:#ffd2b9}
+#camp-hud-status .hud-teal dd{color:#bce6d2}
+#camp-hud-dev{right:var(--hud-right);bottom:var(--hud-bottom)}
+#camp-dev-menu{display:grid;place-items:center;width:44px;height:44px;padding:0;border-width:1px;background:linear-gradient(160deg,#8c659d,#4c365d);box-shadow:inset 0 1px #ffe8fa6b,0 3px 5px #23172c80}
+#camp-dev-menu svg{width:19px;height:19px;fill:#79558d;stroke:#ffebb9;stroke-width:1.7;stroke-linecap:round}
+#camp-hud .hud-popover{position:absolute;z-index:2;display:grid;gap:5px;padding:8px;border:1px solid #efd1a7;border-radius:16px;background:linear-gradient(154deg,#6b507dfa,#3b2b48fa);box-shadow:inset 0 1px #fff4ff7a,0 7px 17px #24142b8c;pointer-events:auto;width:min(208px,76vw);overflow:auto;max-height:min(70dvh,390px)}
+#camp-hud #camp-tools{top:calc(100% + 8px);left:0}
+#camp-hud #camp-dev-tools{bottom:calc(100% + 8px);right:0}
+#camp-hud .hud-popover button{min-height:42px;font:760 .84rem/1.14 system-ui;white-space:normal;padding:6px 9px}
+#camp-hud .hud-popover button:disabled{opacity:.60;filter:none}
+.hud-popover-caption{margin:2px 0 4px;text-align:center;font:400 1.11rem/1.13 Lobster,serif;color:#ffe7b1}
+#camp-hud #menu-pack{display:grid;place-items:center;left:50%;bottom:var(--hud-bottom);transform:translateX(-50%);width:53px;height:53px;padding:3px;background:radial-gradient(ellipse at 31% 13%,#cb8ac1,#7a4d8e 61%,#4e345d);border:2px solid #ffe5b9;box-shadow:inset 0 2px #ffe9fa75,0 4px 0 #452d59,0 7px 13px #2819329c}
+#camp-hud #menu-pack:hover{transform:translateX(-50%) translateY(-1px)}
+#camp-hud #menu-pack:active{transform:translateX(-50%) translateY(2px)}
+#menu-pack svg{width:37px;height:37px}
+#camp-hud button:focus-visible{outline:2px solid #ffffdf;outline-offset:3px}
+body[data-view=inspect] #camp-hud-status{visibility:hidden}
+main:has(#overview:not([hidden])) #camp-hud,body[data-build-guide=open] #camp-hud{visibility:hidden}
+main:has(#overview:not([hidden])) #camp-hud button,body[data-build-guide=open] #camp-hud button{pointer-events:none}
+body[data-view=camp] #hint{bottom:calc(var(--hud-bottom) + 66px)}
+main:has(#camp-menu[aria-expanded=true])::before{content:none!important}
+@media(max-width:480px){#camp-hud-status{flex-direction:column;gap:3px}#camp-hud-status>div{padding:3px 6px}#camp-hud-status dt{font-size:.62rem}#camp-hud-status dd{margin-top:1px;font-size:.76rem}}
+@media(pointer:coarse),(hover:none){
+ #camp-hud #touch-help{display:block;margin:2px 5px;color:#ffebcc;font:450 .78rem/1.3 system-ui}
+ body[data-view=inspect] #camp-hud #touch-help{display:none}
+ body[data-view=camp] #hop{bottom:calc(var(--hud-bottom) + 52px)}
+ body[data-view=camp] #touch-run:not([hidden]){bottom:calc(var(--hud-bottom) + 119px)}
+}
+@media(max-height:430px) and (orientation:landscape){#camp-hud-status>div{padding:3px 6px}#camp-hud .hud-popover{max-height:74dvh}}
+
+/* Touch deck: keep three consistent thumb targets and move only secondary actions into the fan. */
+#touch-actions{display:none}
+body[data-view=camp][data-touch-layout]:not([data-touch-layout="off"]) #touch-actions{display:flex;gap:7px;align-items:center;right:var(--hud-right);bottom:calc(var(--hud-bottom) + 52px)}
+body[data-view=camp][data-touch-layout=phone] #camp-hud #touch-actions{right:var(--hud-right);bottom:calc(var(--hud-bottom) + 46px)}
+body[data-view=camp][data-touch-layout=phone] main #move{left:var(--hud-left);bottom:var(--hud-bottom);width:84px;height:84px}
+body[data-view=camp][data-touch-layout]:not([data-touch-layout="off"]) #move{display:block}
+#camp-hud #touch-actions #hop,
+#camp-hud #touch-actions>button{position:static;display:grid;place-items:center;padding:2px 8px;width:auto;min-width:53px;height:52px;min-height:48px;font:800 .82rem/1 system-ui;touch-action:none;user-select:none}
+#camp-hud #touch-more>span{display:inline}
+#camp-hud #touch-action{min-width:62px;background:linear-gradient(157deg,#ffd185,#e9a770);color:#492e4e;text-shadow:none;box-shadow:inset 0 2px #fff3c8,0 4px 0 #57368a,0 7px 13px #28193274}
+#camp-hud #touch-action[data-context=near]{background:linear-gradient(157deg,#fff0a7,#f2bc69);border-color:#fff5d4}
+#camp-hud #touch-action span{font-size:.60rem;max-width:90px;margin-top:2px}
+body[data-view=camp][data-touch-layout]:not([data-touch-layout="off"]) #menu-pack,
+body[data-view=camp][data-touch-layout]:not([data-touch-layout="off"]) :is(#nook-service,#store-door,#bell,#west-action,#west-drop,.crc-shop-launch){display:none!important}
+body[data-view=camp][data-touch-layout]:not([data-touch-layout="off"]) #build-place-confirm{display:none!important}
+#camp-hud #touch-fan{position:absolute;right:0;bottom:61px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:7px;width:min(198px,calc(100vw - 110px));background:linear-gradient(151deg,#805f97,#443150);border-radius:17px;border:1px solid #ffe1aa;pointer-events:auto;box-shadow:0 5px 13px #261a3680}
+#camp-hud #touch-fan button,#camp-hud #touch-fan #touch-run:not([hidden]){display:block;position:static;min-width:0;width:100%;min-height:45px;font:760 .79rem/1.05 system-ui;padding:4px;touch-action:none}
+body[data-view=camp][data-touch-layout=phone] #hint{display:none}
+body[data-touch-layout=phone] #camp-dev-menu{width:36px;height:36px;min-height:36px}
+body[data-touch-layout]:not([data-touch-layout="off"]) main:has(dialog[open]) #touch-actions,
+body[data-touch-layout]:not([data-touch-layout="off"]) main:has(#overview:not([hidden])) #move,
+body[data-build-guide=open] #move{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #touch-fan:not([hidden]){animation:thumb-fan-in .16s ease-out both;transform-origin:bottom right}
+ @keyframes thumb-fan-in{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+}

@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Realm World | Camp Demo</title><meta name="theme-color" content="#392b47"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Realm World"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./realm.webmanifest"><link rel="apple-touch-icon" href="./realm-icon-180.png"><link rel="icon" href="./realm-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=art-v25-night"><link rel="stylesheet" href="crc-play.css?v=167"><link rel="stylesheet" href="crc-picker-atmosphere.css?v=252"><link rel="stylesheet" href="crc-weather.css?v=137"><link rel="stylesheet" href="realm-clay-ui.css?v=165"><link rel="stylesheet" href="crc-hud.css?v=236"><link rel="stylesheet" href="realm-mode.css?v=175"><link rel="stylesheet" href="crc-picker-fieldbook.css?v=274"><style>.picker-audio-test{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;justify-content:center;margin:.45rem auto 0;font-size:.85rem}.picker-audio-test[hidden]{display:none}.picker-audio-test small{opacity:.8}.picker-audio-test input{max-width:100%;font-size:inherit}.picker-audio-test>summary{cursor:pointer}.picker-audio-test>label{display:block;margin:.26rem 0}.picker-audio-test small{display:inline-block;margin-inline:.3rem}.picker-audio-test>button{margin:.25rem}</style></head><body>
+<main aria-label="Realm World at Chippewa Ranch Camp"><div id="world" role="img" aria-label="Walkable Chippewa Ranch Camp"></div><div id="realm-mode-mist" aria-hidden="true"></div><div id="realm-mode-transition" aria-hidden="true" hidden></div><div id="realm-weather" aria-hidden="true" hidden><i class="weather-overcast"></i><canvas id="storm-streaks"></canvas><i class="weather-distant-light"></i></div><section id="camp-hud" aria-label="Camp game controls">
+ <div id="camp-hud-left" class="hud-layer">
+  <button id="open-build-guide" type="button" aria-keyshortcuts="B" aria-controls="build-guide-ui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C8 3 5 4 2.5 5.5v13C5 17 8 17 12 20c4-3 7-3 9.5-1.5v-13C19 4 16 3 12 6Z"/><path d="M12 6v14" fill="none"/></svg>Field guide</button>
+  <button id="camp-menu" type="button" aria-controls="camp-tools" aria-expanded="false">Other things <span aria-hidden="true">⌄</span></button>
+  <nav id="camp-tools" class="hud-popover" aria-label="Other things" hidden>
+   <button id="map" type="button" aria-controls="overview" aria-expanded="false">Map</button>
+   <button id="camera-mode" type="button" aria-pressed="false">Scenic camera</button>
+   <button id="outfit-mode" type="button" aria-haspopup="dialog">Change outfit &amp; mode <small id="outfit-mode-label">Camp Mode</small></button>
+   <p id="touch-help">Swipe to look. Push the stick farther to run.</p>
+  </nav>
+ </div>
+ <dl id="camp-hud-status" class="hud-layer" aria-label="Camper status">
+  <div class="hud-stat hud-gold"><dt>Twill Count</dt><dd id="hud-twill">—</dd></div>
+  <div class="hud-stat hud-peach"><dt>Hunger level</dt><dd id="hud-hunger">—</dd></div>
+  <div class="hud-stat hud-teal hud-meter"><dt>Pet Needs</dt><dd id="pets-needs"><span>No pet</span><meter min="0" max="100" value="0" aria-label="Pet needs, no active pet"></meter></dd></div>
+  <div class="hud-stat hud-gold hud-meter"><dt>Energy</dt><dd><meter id="player-energy" min="0" max="100" value="68" aria-label="Player energy"></meter></dd></div>
+  <div class="hud-stat hud-realm-health hud-meter" id="realm-health-status" hidden><dt>Health</dt><dd><meter id="realm-health" min="0" max="100" value="100" aria-label="Player health"></meter></dd></div>
+ </dl>
+ <dialog id="realm-gear" aria-labelledby="realm-gear-title">
+  <h2 id="realm-gear-title">Change outfits</h2>
+  <p>Street clothes keep you at camp. Put on your Realm gear to see the other side of camp.</p>
+  <div class="realm-gear-list">
+   <button type="button" data-realm-outfit="street">Street clothes <b>Camp Mode</b></button>
+   <button type="button" data-realm-outfit="tan">Tan <b>Realm Mode</b></button>
+   <button type="button" data-realm-outfit="white">White <b>Realm Mode</b></button>
+   <button type="button" data-realm-outfit="neutral">Neutral <b>Realm Mode</b></button>
+   <button type="button" data-realm-outfit="hunter">Hunter <b>Realm Mode</b></button>
+  </div>
+  <button type="button" data-close-mode>Cancel</button>
+ </dialog>
+ <button id="menu-pack" class="hud-layer" type="button" aria-label="Open backpack" title="Backpack">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="hud-pack-satin" x2=".75" y2="1"><stop stop-color="#ffaaa1"/><stop offset="1" stop-color="#cc5e78"/></linearGradient></defs><path d="M16.7 11V7.5c0-4 6.6-4 6.6 0V11" fill="none" stroke="#ffe8c0" stroke-width="2.4"/><path d="M10 17C10 12 14 8 20 8s10 4 10 9l2.6 14c.4 2.3-1.3 4.4-4 4.4H11.4c-2.7 0-4.4-2.1-4-4.4Z" fill="url(#hud-pack-satin)" stroke="#65364d" stroke-width="1.5"/><path d="M12.8 18c1.1-4 4.2-6.5 8.8-6.9" fill="none" stroke="#ffe0bf" stroke-width="2" stroke-linecap="round" opacity=".69"/><rect x="12" y="23.5" width="16" height="8.5" rx="4" fill="#f49a84" stroke="#843d54" stroke-width="1.4"/><path d="M15.5 26h7.5m2.4 0v2.7" fill="none" stroke="#fff0ba" stroke-width="1.55" stroke-linecap="round"/></svg>
+ </button>
+ <div id="touch-actions" class="hud-layer" role="group" aria-label="Thumb controls">
+  <div id="touch-fan" aria-label="More actions" hidden>
+   <button id="touch-pack" type="button">Backpack</button><button id="touch-map" type="button">Map</button>
+   <button id="touch-guide" type="button">Field guide</button><button id="touch-run" type="button" aria-pressed="false">Run</button>
+   <button id="touch-drop" type="button" hidden>Drop log</button><button id="touch-cancel-build" type="button" hidden>Cancel build</button>
+  </div>
+  <button id="touch-action" type="button" aria-keyshortcuts="F E">Action</button>
+  <button id="hop" type="button" aria-keyshortcuts="Space">Jump</button>
+  <button id="touch-more" type="button" aria-expanded="false" aria-controls="touch-fan">More <span aria-hidden="true">+</span></button>
+ </div>
+ <div id="camp-hud-dev" class="hud-layer">
+  <button id="camp-dev-menu" type="button" aria-label="Playtest settings" aria-controls="camp-dev-tools" aria-expanded="false" title="Playtest settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
+  <nav id="camp-dev-tools" class="hud-popover" aria-label="Playtest settings" hidden>
+   <p class="hud-popover-caption">Playtest settings</p>
+   <button id="night" type="button" aria-pressed="false">Night view</button>
+   <button id="realm-settings-open" type="button" aria-haspopup="dialog">Things I Don’t Like</button>
+   <button id="test-rain" type="button" hidden aria-pressed="false">Test rain</button>
+   <button id="music-toggle" type="button" aria-pressed="true">Music: On</button>
+   <button id="effects-toggle" type="button" aria-pressed="true">Sound effects: On</button>
+   <button id="test-sit" type="button" aria-pressed="false">Test sit</button>
+  </nav>
+ </div>
+</section><aside id="town-talk" hidden><strong></strong><span></span></aside><p id="hint" role="status" hidden></p><button id="store-door" type="button" aria-keyshortcuts="F" hidden><span id="store-door-label"></span><span class="keyhint" aria-hidden="true">F</span></button><button id="nook-service" type="button" aria-keyshortcuts="F" aria-expanded="false" hidden>Open service window</button><span id="nook-status" class="sr-only" role="status"></span><button id="bell" type="button" title="Ring Bell (F)" aria-keyshortcuts="F" hidden>Ring Bell</button><span id="bell-status" class="sr-only" role="status"></span><div id="west-haze" aria-hidden="true"></div><p id="west-pack" hidden></p><p id="west-note" role="status" hidden></p><section id="build-place" aria-label="Place a woodland blueprint" hidden><p id="build-place-tip" role="status"></p><div><button type="button" id="build-place-confirm" aria-keyshortcuts="F">Place here</button><button type="button" id="build-place-cancel">Cancel</button></div></section><div id="west-controls" role="group" aria-label="Forest actions"><button id="west-action" type="button" aria-keyshortcuts="F" hidden><span id="west-action-label"></span><span class="keyhint" aria-hidden="true">F</span></button><button id="west-drop" type="button" aria-keyshortcuts="G" hidden>Drop log <span class="keyhint" aria-hidden="true">G</span></button></div><dialog id="west-shop" aria-labelledby="west-title"><h2 id="west-title">Woodsman’s Shop</h2><p id="west-coins"></p><p>Look for bare branches and cracked bark. Only dead trees can be chopped.</p><div><button id="west-axe" type="button">Buy axe</button><button id="west-tent-buy" type="button">Buy tent</button></div><button id="west-close" type="button">Back to the trail</button></dialog><div id="move" aria-label="Touch joystick"><i></i></div><div id="touch-look" role="group" aria-label="Tap to look"><button id="look-left" type="button" aria-label="Look left">‹</button><button id="look-right" type="button" aria-label="Look right">›</button></div><section id="overview" hidden aria-label="Chippewa Ranch Camp map"><div class="crc-map-bar"><button id="close" type="button">Close Map</button><div class="crc-map-zoom" role="group" aria-label="Map zoom"><button id="map-minus" type="button" aria-label="Zoom out">−</button><button id="map-reset" type="button" aria-label="Reset map zoom"><span id="map-scale">100%</span></button><button id="map-plus" type="button" aria-label="Zoom in">+</button></div></div><svg tabindex="0" aria-describedby="map-help" id="diagram" viewBox="0 0 1063 1375" role="img" aria-label="Chippewa Ranch Camp map with Main Street, stores, waterfront and fields"></svg><p id="map-help">Pinch or use + and − to zoom. Drag to explore.</p></section></main>
+<section id="build-guide-ui" aria-label="Western Front build guide" hidden>
+ <button id="guide-close" type="button" aria-label="Close journal">×</button>
+ <article id="guide-left" class="guide-paper" data-side="left" aria-label="Plan">
+  <span id="guide-category" class="guide-kicker">Build</span><h2 id="guide-title">Log cabin</h2>
+  <svg viewBox="0 0 144 84" aria-hidden="true"><path id="guide-drawing"/></svg>
+  <p id="guide-cost"></p>
+  <button id="guide-back" class="page-tab" type="button">Log hut</button>
+ </article>
+ <article id="guide-right" class="guide-paper" data-side="right" aria-label="Instructions">
+  <div class="guide-sheet-top"><span class="guide-kicker">Field notes</span><button id="guide-paper-close" type="button" aria-label="Close field guide">Close ×</button></div><h2 id="guide-note-title">How to build</h2><ol id="guide-steps"></ol><button id="guide-build" type="button" hidden>Place cabin</button><p id="guide-note"></p>
+  <button id="guide-next" class="page-tab" type="button">Trail tent</button>
+ </article>
+ <span id="guide-announcement" class="sr-only" aria-live="polite"></span>
+</section>
+<p id="guide-notice" role="status" hidden></p>
+<dialog id="realm-settings" aria-labelledby="realm-settings-title">
+ <h2 id="realm-settings-title">Things I Don’t Like</h2>
+ <p>Keep the parts of camp you enjoy.</p>
+ <div class="realm-setting-list">
+  <button id="weather-setting" type="button" role="switch" aria-checked="true"><span>Storms</span><small aria-hidden="true">On</small></button>
+  <button id="encounter-setting" type="button" role="switch" aria-checked="true"><span>Forest Creatures</span><small aria-hidden="true">On</small></button>
+  <button id="weather-sound-setting" type="button" role="switch" aria-checked="true"><span>Rain &amp; thunder sound</span><small aria-hidden="true">On</small></button>
+ </div>
+ <button id="realm-settings-done" type="button">Done</button>
+</dialog>
+<dialog id="realm-welcome" aria-labelledby="realm-welcome-title">
+ <div class="welcome-badge" aria-hidden="true"><img src="./realm-icon-192.png" alt="" width="96" height="96"></div>
+ <h1 id="realm-welcome-title">Realm World</h1>
+ <p class="welcome-lead">Pick a camper.<br>Go explore Chippewa!</p>
+ <button id="realm-welcome-play" type="button">Play now</button>
+ <details>
+  <summary>Want a Home Screen shortcut?</summary>
+  <ol><li>Open this link in Safari. Tap <strong>Share</strong>.</li><li>Tap <strong>Add to Home Screen</strong>. If you see <strong>Open as Web App</strong>, turn it on, then tap <strong>Add</strong>.</li></ol>
+  <p>Just a shortcut. You can always play here.</p>
+ </details>
+</dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<aside id="local-build-panel" aria-label="Zoe model"><span id="local-zoe-status" role="status">Loading Zoe…</span></aside>
+<style>
+#local-build-panel{position:fixed;z-index:24;left:50%;top:max(60px, env(safe-area-inset-top));transform:translateX(-50%);padding:7px 12px;max-width:80vw;border-radius:12px;background:#211a30df;color:#fff4d7;font:13px system-ui;pointer-events:none}
+#local-build-panel:has([data-state=loaded]){display:none}
+body[data-view=camp] #camp-hud #touch-actions #hop{touch-action:none}
+</style>
+<script type="module" src="./pages-entry.js"></script></body></html>

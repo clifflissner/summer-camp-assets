@@ -1,0 +1,96 @@
+/* Picker only. A camp field guide frame around the existing animated scene. */
+body .camper-lab.camper-select {
+ --field-ink:#211b2c;--field-gold:#edc386;--field-paper:#fff0cf;
+ background:radial-gradient(ellipse at 50% 0%,#584064 0%,#332840 46%,#211b2c 100%);
+ color:var(--field-paper);border:1px solid #c99566;border-radius:17px;
+ box-shadow:inset 0 0 0 4px #22182a,inset 0 0 0 5px #b284665b,0 14px 46px #130e23a3;
+}
+.camper-masthead[hidden],.camper-pager[hidden]{display:none!important}
+.camper-select .camper-masthead {
+ display:flex;align-items:center;justify-content:center;gap:.65rem;margin:1px auto 4px;
+ color:var(--field-gold);font:750 .64rem/1.2 system-ui,sans-serif;
+ letter-spacing:.23em;text-transform:uppercase;
+}
+.camper-select .camper-masthead span:first-child,.camper-select .camper-masthead span:last-child {
+ letter-spacing:0;font-size:.78rem;
+}
+body .camper-select h1 {color:#fff0cf;text-shadow:0 2px #26192d;margin-block:0 12px;}
+body .camper-select .camper-stage {
+ border:1px solid #b99574;border-radius:9px;box-shadow:0 4px 14px #170f207a;
+}
+body .camper-select .camper-card-label {
+ background:linear-gradient(110deg,#302735,#402d44 60%,#312435);
+ color:#ffeccc;box-shadow:inset 0 1px #e2b77f9c;
+}
+body .camper-select .camper-choice[aria-pressed=true] .camper-card-label {
+ background:linear-gradient(110deg,#473340,#543c4f);
+}
+body .camper-select .camper-picker-outfits {gap:6px;margin-bottom:9px;}
+body .camper-select .camper-picker-outfits button {
+ min-height:34px;border:1px solid #9e7d68;border-radius:7px;background:#292232;
+ color:#fff0cf;box-shadow:none;white-space:nowrap;font-weight:650;
+}
+body .camper-select .camper-picker-outfits button[aria-pressed=true] {
+ color:#261c2b;background:#f2d19a;border-color:#ffdc9f;box-shadow:inset 0 0 0 2px #e3ae747d;
+}
+body .camper-select .camper-actions :is(a,button) {
+ border-radius:8px;background:#2d2538;border-color:#9f7e6c;color:#ffeaca;
+}
+body .camper-select .camper-play-cta {
+ border-radius:7px;background:#f2d19a;color:#261c2b;border:1px solid #ffdc9f;
+ box-shadow:inset 0 0 0 2px #d29c6188,0 2px 0 #321e2aa6;
+}
+.camper-select .camper-pager {display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;width:100%;}
+.camper-select .camper-pager button {
+ height:44px;width:44px;border-radius:8px;background:#302638;color:#ffe6bc;
+ border:1px solid #a3836a;font:600 28px/1 system-ui;box-shadow:none;touch-action:manipulation;
+}
+.camper-select .camper-pager button:focus-visible {outline:2px solid #ffe4a8;outline-offset:2px;}
+.camper-select .camper-featured-label {display:grid;text-align:center;color:#fff0cf;line-height:1.03;gap:3px;}
+.camper-select .camper-featured-label strong {font:600 clamp(1.33rem,7vw,2rem)/.98 Georgia,serif;}
+.camper-select .camper-featured-label small {font:.7rem/1.05 system-ui;color:#e1bc91;letter-spacing:.06em;}
+@media(orientation:portrait){
+ body .camper-lab.camper-select.camp-picker-handset[open] {
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto minmax(132px,1fr) auto;
+  width:min(490px,calc(100vw - 12px));height:min(820px,calc(100dvh - 12px));
+  max-height:calc(100dvh - 12px);padding:12px;gap:5px;overflow:auto;align-content:stretch;
+ }
+ .camper-select.camp-picker-handset h1 {font-size:clamp(23px,7vw,32px);margin:0 35px 3px;}
+ .camper-select.camp-picker-handset .camper-actions {top:6px;right:6px;}
+ .camper-select.camp-picker-handset .camper-stage {min-height:0;}
+ .camper-select.camp-picker-handset .camper-stage>.camper-grid,.camper-select.camp-picker-handset .camper-choice.camper-featured {height:100%;}
+ body .camper-select.camp-picker-handset .camper-stand {height:100%;min-height:0;}
+ body .camper-select.camp-picker-handset .camper-picker-outfits {margin:0 0 4px;justify-content:center;gap:4px;}
+ body .camper-select.camp-picker-handset .camper-picker-outfits button {min-height:44px;padding:3px 8px;font-size:.7rem;}
+ body .camper-select.camp-picker-handset .camper-choices:not([hidden]) {margin:2px 0 0;gap:5px;}
+ body .camper-select.camp-picker-handset .camper-play-cta {width:100%;min-height:44px;font-size:1rem;}
+}
+@media(orientation:landscape) and (max-height:550px) and (any-pointer:coarse){
+ body .camper-lab.camper-select.camp-picker-handset[open]{
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(175px,1fr);grid-template-rows:auto auto auto 1fr;gap:4px 12px;
+ }
+ .camper-select.camp-picker-handset .camper-stage {grid-column:1;grid-row:1/5;}
+ .camper-select.camp-picker-handset .camper-masthead {grid-column:2;grid-row:1;margin-top:3px;}
+ body .camper-select.camp-picker-handset h1 {grid-column:2;grid-row:2;margin:0 27px 4px;font-size:clamp(23px,5vh,32px);}
+ body .camper-select.camp-picker-handset .camper-picker-outfits {grid-column:2;grid-row:3;margin:0;}
+ body .camper-select.camp-picker-handset .camper-choices:not([hidden]) {grid-column:2;grid-row:4;}
+}
+/* Amethyst frame, apricot main action and playful camp-pin accents. */
+body .camper-lab.camper-select {
+ background:
+ radial-gradient(circle at 13% 16%,#c49adb25 0 2px,transparent 3px),
+ radial-gradient(circle at 86% 12%,#f7d07934 0 2px,transparent 3px),
+ radial-gradient(circle at 79% 31%,#c8b6ea27 0 1px,transparent 2px),
+ radial-gradient(ellipse at 46% 0%,#765598 0%,#4a345e 48%,#30233e 100%);
+ border-radius:23px;
+}
+body .camper-select h1 {text-shadow:0 2px #352047,0 5px 14px #2f1c519a;}
+body .camper-select .camper-stage {border-radius:15px;outline:1px solid #dab48f54;outline-offset:2px;}
+body .camper-select .camper-picker-outfits button {background:#463253;border-radius:12px;}
+body .camper-select .camper-picker-outfits button[aria-pressed=true] {background:#f2d19a;color:#261c2b;}
+body .camper-select .camper-play-cta {
+ background:linear-gradient(#ffdda2,#ffc380);border-radius:14px;
+ box-shadow:inset 0 0 0 2px #e8a6699c,0 3px 0 #663b55;
+}
+.camper-select .camper-pager button {border-radius:15px;background:#59416f;}
+.camper-select .camper-featured-label strong {font-family:Lobster,Georgia,serif;font-weight:400;}

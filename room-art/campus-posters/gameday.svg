@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="580" viewBox="0 0 448 580">
+<rect width="448" height="580" fill="#e3c28b"/><rect x="17" y="17" width="414" height="546" rx="12" fill="#394f5d" stroke="#f4da9f" stroke-width="3"/>
+<circle cx="220" cy="295" r="119" fill="#cc805c"/><path d="M55 427L148 261l43 97 43-121 81 98 75 92z" fill="#ab6952"/>
+<path d="M60 409q164-112 330 0v78H60z" fill="#82926b"/><ellipse cx="225" cy="420" rx="131" ry="51" fill="#e0b780"/>
+<ellipse cx="225" cy="418" rx="110" ry="40" fill="#6c805e"/><path d="M149 395v46m37-55v63m38-71v77m40-68v61m37-51v43" stroke="#f2dcaa" stroke-width="2"/>
+<path d="M66 413v-163m0 3h114l-27 32 27 32H66M383 391V236m0 3H270l25 32-25 32h113" fill="#7a4359" stroke="#f0d3a1" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#e9c18f"><path d="M227 187l5 11 12 1-9 8 3 11-11-6-10 6 2-11-8-8 11-1z"/><circle cx="68" cy="190" r="5"/><circle cx="384" cy="184" r="5"/></g>
+<text x="224" y="107" text-anchor="middle" font-family="Georgia" font-weight="bold" fill="#f8dda4" font-size="57">GAME DAY</text>
+<text x="224" y="146" text-anchor="middle" font-family="Georgia" fill="#edbb90" font-size="19" letter-spacing="5">CAMPUS SPIRIT</text>
+<text x="224" y="532" text-anchor="middle" font-family="Georgia" fill="#f8dda4" font-size="18" letter-spacing="3">SATURDAYS TOGETHER</text></svg>

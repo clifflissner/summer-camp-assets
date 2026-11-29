@@ -1,0 +1,220 @@
+/* Original stage-local storm. Lighting sits behind the portrait; no full-screen flash. */
+.camper-stand{isolation:isolate}
+.camper-stand::before{z-index:0}
+.camper-storm{position:absolute;inset:0;isolation:isolate;overflow:hidden;pointer-events:none;opacity:0;z-index:-1;background:linear-gradient(132deg,#17263c,#3e4868 58%,#575277)}
+.camper-storm i{position:absolute;inset:0;pointer-events:none}
+.camper-storm .storm-cloud{
+ inset:-12% -20%;
+ background:
+ radial-gradient(ellipse at 16% 34%,#10192c 0%,#1c263f 18%,transparent 49%),
+ radial-gradient(ellipse at 32% 24%,#3e5474 2%,#30415f 26%,transparent 57%),
+ radial-gradient(ellipse at 72% 65%,#24213f 3%,#353751 28%,transparent 58%),
+ radial-gradient(ellipse at 80% 39%,#6b7398 1%,#4a5278 18%,transparent 51%),
+ radial-gradient(ellipse at 35% 80%,#735879 4%,#403752 24%,transparent 55%);
+ filter:blur(10px);
+}
+.camper-storm .storm-exposure{
+ opacity:0;
+ background:
+ radial-gradient(ellipse at 76% 29%,#bddeffce, #8badf088 18%,#89a6df28 41%,transparent 59%),
+ radial-gradient(ellipse at 26% 75%,#ae9fd85e,transparent 57%);
+ mix-blend-mode:screen;
+}
+.camper-storm .storm-drift{
+ inset:-20%;
+ background:
+ radial-gradient(ellipse at 24% 55%,#aec0e037,transparent 43%),
+ radial-gradient(ellipse at 78% 64%,#dfacda44,transparent 54%),
+ radial-gradient(ellipse at 57% 82%,#a8bbe052,transparent 64%);
+ filter:blur(8px);
+}
+.camper-storm-foreground{z-index:1}
+.camper-burst.camper-storm-foreground::after{animation:none;content:none}
+.storm-wind{position:absolute;inset:0;pointer-events:none;opacity:0;transform:translate3d(-24%,18%,0);
+ background:
+ radial-gradient(ellipse 43% 4% at 38% 27%,#d3ddff60 0%,#afc9ff24 52%,transparent 100%),
+ radial-gradient(ellipse 51% 3% at 60% 55%,#d9d6ef45 0%,#c5c9ff1c 62%,transparent 100%),
+ radial-gradient(ellipse 48% 5% at 39% 79%,#cccff06c 0%,#b4d1e83a 51%,transparent 100%);
+}
+.camper-storm-foreground .camper-sparks i{width:2px;height:7px;box-shadow:0 0 4px var(--spark)}
+.camper-storm-foreground .camper-sparks i:nth-child(4n){width:3px;height:3px;border-radius:50%;clip-path:none}
+.camper-storm-foreground .camper-sparks i:nth-child(5n){width:2px;height:2px}
+.camper-choice[data-cheering] .camper-stand:has(.camper-storm){background:none}
+@media(prefers-reduced-motion:no-preference){
+ .camper-choice[data-cheering] .camper-storm{animation:camper-storm-arrive 1.14s both}
+ .camper-choice[data-cheering] .storm-cloud{animation:camper-cloud-advect 1.14s ease-out both}
+ .camper-choice[data-cheering] .storm-exposure{animation:camper-cloud-light 1.03s .07s both}
+ .camper-choice[data-cheering] .storm-drift{animation:camper-cloud-advect 1.14s ease-out reverse both}
+ .camper-choice[data-cheering] .storm-wind{animation:camper-wind-kick .94s .12s ease-out both}
+}
+@keyframes camper-storm-arrive{0%{opacity:0}21%,68%{opacity:1}100%{opacity:.14}}
+@keyframes camper-cloud-advect{from{transform:translate3d(-13%,3%,0) scale(1.01)}to{transform:translate3d(15%,-7%,0) scale(1.15)}}
+@keyframes camper-cloud-light{0%,18%{opacity:0}43%{opacity:.9}64%{opacity:.5}100%{opacity:0}}
+@keyframes camper-wind-kick{0%{opacity:0;transform:translate3d(-35%,16%,0) rotate(-10deg)}27%{opacity:.65}67%{opacity:.46}100%{opacity:0;transform:translate3d(39%,-10%,0) rotate(-10deg)}}
+@media(prefers-reduced-motion:reduce){.camper-storm,.storm-wind{display:none}}
+/* The shadow is projected from the same floor as the active rig. */
+.camper-select .camper-stand::before{
+ left:var(--ground-x,50%);top:var(--ground-y,88%);bottom:auto;
+ width:var(--ground-width,34%);height:6%;
+ transform:translate(-50%,-50%);background:#281f3b72;
+}
+
+/* The all-card waiting storm is unrelated to the confirmation animation. */
+.picker-rain-layer{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;opacity:var(--picker-wet,0);
+ background:linear-gradient(160deg,#293d5c24,#394d6c04 62%,#263f5e4d);display:none}
+.picker-raining>.picker-rain-layer{display:block}
+.picker-rain-layer::before,.picker-rain-layer::after{content:'';position:absolute;inset:-90px -35px 0;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='137' height='89' viewBox='0 0 137 89'%3E%3Cg fill='none' stroke='%23e3f0ff' stroke-width='1' stroke-linecap='round'%3E%3Cpath opacity='.50' d='M14 6l-4 17m36 2-5 20m80-10-5 21M81 50l-4 16m62 4-3 14'/%3E%3Cpath opacity='.27' d='M73 3l-3 11m41-9-4 14M18 52l-5 17m41 7-4 12m49-26-4 13m41-65-5 19'/%3E%3C/g%3E%3C/svg%3E");
+ animation:picker-wait-rain .44s linear infinite;opacity:.63}
+.picker-rain-layer::after{background-size:91px 59px;background-position:-13px 9px;animation-duration:.59s;opacity:.39}
+@keyframes picker-wait-rain{to{background-position:-18px 89px}}
+.picker-raining .camper-stand::after{content:'';position:absolute;left:15%;width:70%;height:13%;bottom:3.6%;z-index:0;pointer-events:none;
+  background:repeating-radial-gradient(ellipse at 50% 50%,#bfd8ec00 0 16px,#bfd8ec4f 17px 18px,#bfd8ec00 22px);
+  border-radius:100%;opacity:0;animation:picker-wait-water 1.8s linear infinite}
+/* Fade both ends of the loop so the contact area doesn't blink at restart. */
+@keyframes picker-wait-water{
+ 0%{transform:scale(.83,.67);opacity:0}
+ 23%{opacity:.30}
+ 100%{transform:scale(1.15,1.02);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.picker-rain-layer,.picker-raining .camper-stand::after{display:none}}
+
+/* Satin purple trim, with a soft wet edge light rather than a hard glare. */
+dialog.camper-select{
+  border-color:#d7acd9;
+  background:
+    radial-gradient(ellipse at 17% 0%,#e7b7ed54,transparent 43%),
+    radial-gradient(ellipse at 89% 37%,#ad71c03a,transparent 51%),
+    linear-gradient(143deg,#836494 0%,#60466f 30%,#453252 67%,#33273d);
+  box-shadow:inset 0 2px 0 #fff3ff83,inset 2px 0 6px #f4cafa43,
+    inset 0 -3px 9px #21122d84,0 8px 0 #2b2036,0 24px 65px #24182d80;
+}
+.camper-select .camper-stage{
+  border-color:#f2cce49e;
+  box-shadow:inset 0 1px 0 #fff5ff9e,0 1px 0 #230e30ae,0 0 16px #d69ddd24;
+}
+.camper-select .camper-stage::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  box-shadow:inset 0 2px 2px #fff3ff8a,inset 0 -1px 2px #291833a6;
+  background:linear-gradient(145deg,#d8e3ff38,transparent 28%,transparent 73%,#d7b2fb25);
+  opacity:calc(.25 + .70 * var(--picker-wet,0));
+}
+.picker-rain-layer{opacity:var(--picker-drizzle,0)}
+.picker-rain-layer::before{opacity:calc(.25 + .44 * var(--picker-drizzle,0))}
+.picker-rain-layer::after{opacity:calc(.06 + .33 * var(--picker-drizzle,0))}
+.picker-damp .camper-stand::after{
+  content:'';position:absolute;left:15%;width:70%;height:13%;bottom:3.6%;pointer-events:none;
+  background:radial-gradient(ellipse at 57% 44%,#d5e9ff62,#9eb8d42e 43%,transparent 69%);
+  opacity:var(--picker-wet,0);animation:none;border-radius:50%;
+}
+.picker-raining .camper-stand::after{
+  background:
+    radial-gradient(ellipse at 48% 48%,rgb(238 247 255 / calc(.32 * var(--puddle-kick,0))),transparent 52%),
+    repeating-radial-gradient(ellipse at 50% 50%,#bfd8ec00 0 16px,#bfd8ec4f 17px 18px,#bfd8ec00 22px);
+  animation:picker-wait-water 1.8s linear infinite;
+}
+.picker-raining .camper-choice:nth-child(2n) .camper-stand::after{animation-delay:-.62s}
+.picker-raining .camper-choice:nth-child(3n) .camper-stand::after{animation-delay:-1.19s}
+.picker-confirmation-portrait[hidden]{display:none}
+.picker-confirmation-portrait{
+  position:absolute;inset:0;margin:auto;width:min(100%,530px);height:100%;
+  z-index:6;pointer-events:none;transform-origin:center 56%;
+  filter:drop-shadow(0 12px 9px #27143265);
+  animation:picker-hero-reveal 1.87s cubic-bezier(.17,.72,.37,1) both;
+}
+.picker-confirming .camper-grid{opacity:.24;transition:opacity .30s ease}
+.picker-confirming::before{
+  content:'';position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%,#ffcf9846 0%,#b888b13b 38%,#2c1d3eac 73%),#2c1d3e72;
+  animation:picker-portrait-light .465s ease-out both;
+}
+@keyframes picker-portrait-light{from{opacity:.35}to{opacity:1}}
+@keyframes picker-hero-reveal{
+  0%{opacity:0;transform:scale(.66) translateY(5%)}
+  19%{opacity:1;transform:scale(1.045) translateY(0)}
+  31%,100%{opacity:1;transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .picker-confirmation-portrait,.picker-confirming::before{animation:none}
+  .picker-damp .camper-stand::after{display:none}
+}
+
+/* A performer stepping over the divider is a single silhouette above the
+   frames. Names, hit areas and rain stay on their original layers. */
+.picker-transit-layer{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.picker-transit-layer[hidden]{display:none}
+/* The authored picker follows its own blocking; taps still select a camper. */
+.camper-select .camper-stand,.camper-select .camper-portrait{touch-action:pan-y;cursor:pointer}
+
+/* Preview a camp outfit on the whole cast without starting the story again. */
+.camper-picker-outfits:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;margin:0 auto 10px}
+.camper-picker-outfits button{display:inline-flex;gap:5px;align-items:center;min-height:37px;padding:.37rem .62rem;color:#ffedce;font:800 clamp(.68rem,1.28vw,.84rem)/1.1 system-ui;white-space:nowrap;border-width:1px;touch-action:manipulation;background:linear-gradient(#77558c,#533968);box-shadow:inset 0 1px #fff6ff62,0 2px 0 #412b52}
+.camper-picker-outfits button::before{content:'';width:.68em;height:.68em;border-radius:50%;background:var(--picker-swatch,#bca7d0);box-shadow:inset 0 1px #fff9;flex:none}
+.camper-picker-outfits button[data-picker-outfit=tan]{--picker-swatch:#ff171c}
+.camper-picker-outfits button[data-picker-outfit=white]{--picker-swatch:#ffffff}
+.camper-picker-outfits button[data-picker-outfit=hunter]{--picker-swatch:#111116}
+.camper-picker-outfits button[data-picker-outfit=neutral]{--picker-swatch:#ff83bb}
+.camper-picker-outfits button[aria-pressed=true]{border-color:#fff0c3;color:#3d2549;background:linear-gradient(#fff1c2,#edb77e);text-shadow:none}
+.camper-picker-outfits button:focus-visible{outline:2px solid #fff8df;outline-offset:2px}
+.camper-picker-outfits button:disabled{filter:none;opacity:.72;cursor:default}
+@media (orientation:portrait) and (max-width:1050px){
+ .camper-select:not(.camper-lineup) .camper-stand{height:clamp(138px,calc(100dvh - 380px),505px)}
+}
+@media(pointer:coarse),(hover:none){
+ .camper-picker-outfits button{min-height:44px}
+}
+@media (orientation:landscape) and (max-height:600px) and (any-pointer:coarse){
+ .camper-select:not(.camper-lineup) .camper-picker-outfits{grid-column:2;grid-row:2;margin:0}
+ .camper-select:not(.camper-lineup) .camper-stage{grid-row:1/4}
+ .camper-select:not(.camper-lineup) .camper-choices:not([hidden]){grid-row:3;margin:0}
+}
+
+/* A native button layered inside the chosen card, never nested in
+   the card's own button. No spotlights or button until the first selection. */
+.camper-card-confirm[hidden]{display:none!important}
+.camper-card-confirm{position:absolute;z-index:5;left:var(--card-x);top:calc(var(--card-y) - 5px);
+ transform:translate(-50%,-100%);width:min(calc(var(--card-width) - 12px),190px);pointer-events:none}
+.camper-card-confirm .camper-play-cta{pointer-events:auto;display:block;width:100%;min-height:44px;
+ box-shadow:0 2px 0 #a46966;font-size:clamp(.77rem,1.55vw,1.06rem);white-space:nowrap}
+.picker-spotlight .camper-choice:not([aria-pressed=true])::after{
+ content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:#271a3a20}
+.picker-spotlight .camper-grid .camper-choice[aria-pressed=true]{border-color:#ffe7a8;
+ box-shadow:inset 0 0 0 2px #ffe7a8,0 0 6px #ffdaa789}
+.picker-spotlight .camper-choice[aria-pressed=true] .camper-card-label strong{visibility:hidden}
+@media (orientation:landscape) and (min-width:680px) and (min-height:560px) and (any-pointer:coarse){
+ .camper-lab.camper-select.camper-lineup{
+  width:min(1220px,90vw,calc(100% - 24px));
+  max-height:calc(100dvh - 24px);
+  padding:clamp(12px,2dvh,18px) clamp(14px,2vw,24px);
+ }
+ .camper-select.camper-lineup .camper-stage>.camper-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+ .camper-select.camper-lineup .camper-stand{
+  height:clamp(154px,calc((100dvh - 248px) * .5),360px);
+ }
+}
+
+.camper-select.camper-lineup .picker-portrait-blocking>.camper-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ background:linear-gradient(to right,transparent 0 calc(50% - 3px),var(--rail-color) calc(50% - 3px) calc(50% + 3px),transparent calc(50% + 3px));
+}
+.camper-select.camper-lineup .picker-portrait-blocking .camper-stand{
+ height:clamp(78px,calc((100dvh - 270px)/3),170px);
+}
+
+/* One soft flash lit from the sky, not a flashing bolt over the dialog. */
+.picker-raining>.picker-rain-layer{
+ background:radial-gradient(ellipse at 65% 0%,rgb(207 225 255 / calc(var(--picker-flash,0)*.46)),transparent 77%),
+  linear-gradient(160deg,#293d5c24,#394d6c04 62%,#263f5e4d);
+}
+
+/* Zoe stays on her mark while the storm moves past. One stable contact
+   gradient replaces the blurred shadow plus animated ring at her feet. */
+.camper-select .camper-choice:is([data-camper="pony"],[data-camper="coils"]) .camper-stand::before{
+ filter:none;
+ background:radial-gradient(ellipse at center,#281f3b68 0%,#281f3b35 46%,#281f3b00 73%);
+}
+.camper-select .camper-choice:is([data-camper="pony"],[data-camper="coils"]) .camper-stand::after{
+ display:none;
+}

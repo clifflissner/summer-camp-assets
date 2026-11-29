@@ -1,0 +1,24 @@
+#realm-gear{width:min(92vw,26rem);max-height:88dvh;overflow:auto;margin:auto;border:2px solid #d8afdc;border-radius:22px;padding:18px;color:#fff3dd;background:linear-gradient(150deg,#58436d,#372840);box-shadow:0 13px 60px #281b34ab;font:600 1rem/1.35 system-ui}
+#realm-gear::backdrop{background:#242033a1}
+#realm-gear h2{margin:0 0 .35rem;font:400 2rem/1.1 Lobster,Georgia,serif}
+#realm-gear p{margin:.35rem 0 1rem}
+.realm-gear-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.realm-gear-list button,#realm-gear [data-close-mode]{min-height:46px;padding:8px 12px;font:750 .91rem/1.2 system-ui}
+.realm-gear-list button:first-child{grid-column:1/-1;background:#ffe5ab;color:#3c2447;text-shadow:none}
+.realm-gear-list button[aria-pressed=true]{outline:2px solid #fff6cb;outline-offset:1px}
+.realm-gear-list b{display:block;color:inherit;font-size:.72em;opacity:.85;font-weight:500}
+#outfit-mode small{display:block;font-size:.72rem;font-weight:500;margin-top:3px}
+#realm-mode-transition,#realm-mode-mist{position:fixed;inset:0;pointer-events:none}
+#realm-mode-transition{z-index:28;display:grid;place-items:center;color:#ffeac6;background:radial-gradient(ellipse at 50% 45%,#363b48,#262231);font:400 clamp(1.85rem,5vw,3.25rem)/1.15 Lobster,Georgia,serif;text-shadow:0 2px #322e42;opacity:0}
+#realm-mode-transition[hidden]{display:none}
+#realm-mode-transition.is-changing{pointer-events:auto;animation:realm-mode-change .8s ease both}
+@keyframes realm-mode-change{0%{opacity:0}32%,44%{opacity:.98}100%{opacity:0}}
+#realm-mode-mist{z-index:2;opacity:0;background:radial-gradient(ellipse at 22% 89%,#b8cec861,transparent 63%),radial-gradient(ellipse at 78% 83%,#b5c4b14a,transparent 59%);transition:opacity .52s linear}
+body[data-realm-mode=realm] #world canvas{filter:saturate(.90) contrast(1.035) sepia(.045)}
+#camp-hud-status .hud-meter dd{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+#camp-hud-status meter{width:100%;height:.40rem;accent-color:#f0bd71;display:block}
+#camp-hud-status .hud-teal meter{accent-color:#bde6c9}
+#camp-hud-status .hud-realm-health meter{accent-color:#e78f8b}
+#camp-hud-status .hud-realm-health dd{color:#ffc6c1}
+@media(max-width:645px){#camp-hud #camp-hud-status{flex-direction:column;gap:3px}#camp-hud-status meter{height:.32rem}}
+@media(prefers-reduced-motion:reduce){#realm-mode-mist{transition:none}#realm-mode-transition.is-changing{pointer-events:auto;animation:none}}

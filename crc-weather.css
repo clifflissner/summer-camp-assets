@@ -1,0 +1,19 @@
+/* Scene weather is independent of the picker and never intercepts touch. */
+#realm-weather{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#realm-weather i{position:absolute;inset:0;display:block;pointer-events:none}
+#realm-weather canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.weather-overcast{background:linear-gradient(180deg,#3849603d,#35485918 55%,#32425221);opacity:var(--weather-storm,0)}
+.weather-distant-light{background:radial-gradient(ellipse at 78% 4%,#c7def263,transparent 50%);opacity:calc(var(--weather-light,0) * .44)}
+@media(prefers-reduced-motion:reduce){
+ #realm-weather canvas,.weather-distant-light{display:none!important}
+}
+#realm-settings{position:fixed;margin:auto;width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(16px,4vw,26px);text-align:center;border:2px solid #f4d6a3;border-radius:32px;background:linear-gradient(152deg,#725489,#443351 75%);color:#fff0d7;box-shadow:0 8px 0 #2a2133}
+#realm-settings::backdrop{background:#2a233ab3}
+#realm-settings h2{margin:0;font:400 clamp(30px,8vw,50px)/1.04 Lobster,Georgia,serif;color:#ffebbc}
+#realm-settings p{margin:9px 0 13px}
+.realm-setting-list{display:grid;gap:8px;margin-bottom:14px}
+.realm-setting-list button{width:100%;min-height:53px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;border-radius:999px;background:#573f69;border:1px solid #bc96b2;padding:7px 10px 7px 15px;color:#fff3df;text-shadow:none}
+.realm-setting-list button small{min-width:50px;text-align:center;background:#39303f;border-radius:999px;padding:6px 8px}
+.realm-setting-list [aria-checked=true] small{background:#cbe8be;color:#2e4b3f}
+#realm-settings-done{min-width:130px;border-radius:999px;color:#432c48;background:#ffd799;text-shadow:none}
+#realm-settings-open{white-space:normal}
